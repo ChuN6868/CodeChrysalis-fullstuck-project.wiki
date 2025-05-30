@@ -187,3 +187,7 @@ app.listen(3000, () => {
 ✅ テスト容易性 | DAOやServiceをモック可能。
 ⚙️ 拡張性 | 新しいモデルやロジックの追加がしやすい構造。
 ```
+
+# データベース操作ライブラリ（比較）
+ORMとはObject-Relational Mappingのことで、Modelsフォルダのエンティティでimportしてカラムなどの情報と紐づけることで、SQLライクではない方法で記述可能
+![image](https://github.com/user-attachments/assets/9fb7a874-a559-4a3e-99ea-207b90cebb2d)
