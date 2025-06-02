@@ -1,0 +1,57 @@
+# 手順
+## 前提
+routerやseriviceの設定は完了しており、DBにテーブルやデータは登録されているものとする。
+
+## npm install関連
+下記のコマンドを実行
+```
+npm install dotenv sequelize tedious
+npm install --save-dev sequelize-typescript sequelize-cli sequelize-auto
+```
+
+## Modelsの作成
+下記のsequelize-autoのコマンドでmodelsのファイルを自動生成する。
+```
+// データベース名やホスト名などは実際のものに書き換えてから実行
+// 実行後に生成されるコードから、schema行の削除と、Optionalを削除する
+npx sequelize-auto -o "./models" -d [データベース名] -h [ホスト名] -u [ユーザー名] -x [パスワード] -p 1433 -e mssql --lang ts --caseModel p --caseFile c --caseProp c
+```
+
+## DAOの作成
+./dao/userInfoDao.tsを作成し、下記のコードをコピペ
+```
+import { UserInfo } from '../models/userInfo';
+
+export class UserInfoDAO {
+
+  // コンストラクタでモデルを受け取る
+  constructor(private userInfoModel: typeof UserInfo) {}
+
+  // ユーザー情報を全件取得
+  public async getAllUsers(): Promise<UserInfo[]> {
+    try {
+      console.log("ここからgetAllUsersを実行開始")
+      return await this.userInfoModel.findAll();
+    } catch (error) {
+      console.error('Error fetching users:', error);
+      throw error;
+    }
+  }
+
+  // Daoファイルとの疎通テスト用
+  public testDaoCode(): string {
+    try {
+      const aaa: string = "test dao zzz";
+      return aaa;
+    } catch (error) {
+      console.error('Error fetching users:', error);
+      throw error;
+    }
+  }
+}
+```
+
+DAO作る際に、新しいテーブルを作成する際に、Modelディレクトリの中身のファイルを修正する必要がある。
+.envファイルの作成
+
+サービスからDaoを呼び出す（途中）
