@@ -51,7 +51,42 @@ export class UserInfoDAO {
 }
 ```
 
+## DAOを呼び出すserviceの作成
+./src/service/test.tsの中身を下記のように修正
+```
+import { Request, Response } from "express";
+import { UserInfoDAO } from "../../dao/userInfoDao";
+import { UserInfo } from "../../models/userInfo";
+
+const dao = new UserInfoDAO(UserInfo);
+
+// DAO関係なしの関数
+export const testGet = (req: Request, res: Response) => {
+    res.status(200).json({ message: 'router test' });
+};
+
+// DAOを呼び出す関数
+export const testDaoUsers = async (req: Request, res: Response) => {
+    const users = await dao.getAllUsers();
+    console.log(users);
+    res.status(200).json({ message: 'test DAO users' });
+};
+```
+
+## routesの設定
+```
+import express from "express";
+import { testDaoUsers, testGet } from "../service/test";
+
+const router = express.Router();
+router.get('/api/test', testGet); // DAO関係なしのAPI
+router.get('/api/users', testDaoUsers) // DAOを呼び出すAPI
+
+export default router;
+```
+
+## db
+
 DAO作る際に、新しいテーブルを作成する際に、Modelディレクトリの中身のファイルを修正する必要がある。
 .envファイルの作成
 
-サービスからDaoを呼び出す（途中）
