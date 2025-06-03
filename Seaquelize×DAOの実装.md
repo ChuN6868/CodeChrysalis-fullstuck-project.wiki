@@ -86,6 +86,20 @@ export default router;
 ```
 
 ## db
+./db/databaseAdvisor.tsを作成し、下記のように作成をする。
+```
+import { Sequelize } from "sequelize";
+
+export const sequelize = new Sequelize(
+    'DB名',
+    'ユーザー名',
+    'パスワード',
+    {
+        host: 'localhost',
+        dialect: 'mssql'
+    }
+);
+```
 
 DAO作る際に、新しいテーブルを作成する際に、Modelディレクトリの中身のファイルを修正する必要がある。
 .envファイルの作成
