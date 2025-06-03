@@ -85,8 +85,8 @@ router.get('/api/users', testDaoUsers) // DAOを呼び出すAPI
 export default router;
 ```
 
-## db
-./db/databaseAdvisor.tsを作成し、下記のように作成をする。
+## db接続の情報
+./db/databaseAdvisor.tsを作成し、下記のように作成をする。（本来ならdotenvを用いて.envから読み取る）
 ```
 import { Sequelize } from "sequelize";
 
@@ -101,6 +101,33 @@ export const sequelize = new Sequelize(
 );
 ```
 
-DAO作る際に、新しいテーブルを作成する際に、Modelディレクトリの中身のファイルを修正する必要がある。
-.envファイルの作成
+## index.tsの修正
+```
+import { Request, Response } from "express";
+import router from "./routes/routes";
+import { UserInfo } from "../models/userInfo";
+import { sequelize } from "../db/databaseAdvisor";
+
+const express = require('express');
+const cors = require('cors');
+
+// ここでsequelizeを初期化
+UserInfo.initModel(sequelize);
+
+const app = express();
+const port = 5000;
+
+// CORSを有効にする（フロントエンドとバックエンドが異なるポートで動作するため）
+app.use(cors());
+
+app.use(express.json());
+
+app.use('/', router);
+
+app.listen(port, () => {
+  console.log(`Server is running at http://localhost:${port}`);
+});
+
+module.exports = app
+```
 
