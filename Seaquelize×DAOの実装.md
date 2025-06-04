@@ -1,6 +1,14 @@
 # 手順
 ## 前提
-routerやseriviceの設定は完了しており、DBにテーブルやデータは登録されているものとする。
+routerやseriviceの設定は完了しており、DBにテーブルやデータは登録されているものとする。<br>
+また、クエリーパラメータ周りで"path-to-regexp"ライブラリ関連のエラーが発生するため、expressのバージョンはv5系ではなく、v4系を使用すること。
+```
+// expressのアンインストール
+npm uninstall express
+
+// expressのバージョンを指定してのインストール
+npm install express@4.18.2
+```
 
 ## npm install関連
 下記のコマンドを実行
