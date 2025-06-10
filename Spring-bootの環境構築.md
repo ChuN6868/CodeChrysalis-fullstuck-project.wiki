@@ -5,7 +5,9 @@ jdkのインストール方法は主に下記の３種類
 * Jabba経由でのインストール（WindowsのJDKバージョン管理ツール）
 * sdkman経由でのインストール（LinuxのJDKバージョン管理ツール）
 
+## sdkmanの場合
 JDKの切り替えのしやすさと、CLI UIの見やすさからWSLでsdkmanを導入する。
+※と思っていたが、sdkmanで入れたSDKはLinux仮想環境上にしか入らないので、Windows端末でやるには不適切。
 ※sdkmanにはzipとunzipコマンドが必要なので、入っていなくてエラーが出たら下記のコマンドで入れる
 ```
 sudo apt update
@@ -30,11 +32,11 @@ sdk default java 17  # デフォルトのJDKを17に設定
 ```
 source ~/.sdkman/bin/sdkman-init.sh を毎回手動で実行しないために、~/.bashrc や ~/.zshrc に以下を追記しておくと便利です：
 
-# SDKMAN! 初期化
+### SDKMAN! 初期化
 [[ -s "$HOME/.sdkman/bin/sdkman-init.sh" ]] && source "$HOME/.sdkman/bin/sdkman-init.sh"
 ```
 
-## pathを通す
+### pathを通す
 
 Java の JDK（Java Development Kit）のパスを「通す」とは、環境変数に JDK のパスを設定することで、ターミナルやコマンドプロンプトから java や javac コマンドを使えるようにすることです。
 
