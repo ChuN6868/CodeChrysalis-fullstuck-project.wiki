@@ -69,3 +69,16 @@ java -version
 javac -version
 ```
 バージョン情報が表示されればOK。
+
+## jabbaの場合
+### jabbaのインストール
+下記コマンドを実行
+```
+// 管理者権限でPowerShellを開いて実行する
+// PowerShellでスクリプト実行の許可を与える
+Set-ExecutionPolicy RemoteSigned -Scope CurrentUser
+
+// jabbaのインストール
+// 管理者ではないユーザーで実行する
+iwr -useb https://github.com/shyiko/jabba/raw/master/install.ps1 | iex
+```
