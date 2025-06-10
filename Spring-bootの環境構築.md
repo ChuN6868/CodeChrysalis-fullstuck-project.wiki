@@ -14,6 +14,7 @@ sudo apt update
 sudo apt install unzip zip
 ```
 
+### sdkmanインストール
 sdkmanは下記のコマンドでインストール
 ```
 curl -s "https://get.sdkman.io" | bash
