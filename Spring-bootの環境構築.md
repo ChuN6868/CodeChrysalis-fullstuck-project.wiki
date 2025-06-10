@@ -1,0 +1,68 @@
+# JDKの環境変数設定
+## jdkのインストール
+jdkのインストール方法は主に下記の３種類
+* OpenJDKやOracleJDKのホームページからインストール
+* Jabba経由でのインストール（WindowsのJDKバージョン管理ツール）
+* sdkman経由でのインストール（LinuxのJDKバージョン管理ツール）
+
+JDKの切り替えのしやすさと、CLI UIの見やすさからWSLでsdkmanを導入する。
+※sdkmanにはzipとunzipコマンドが必要なので、入っていなくてエラーが出たら下記のコマンドで入れる
+```
+sudo apt update
+sudo apt install unzip zip
+```
+
+sdkmanは下記のコマンドでインストール
+```
+curl -s "https://get.sdkman.io" | bash
+source "$HOME/.sdkman/bin/sdkman-init.sh"
+```
+
+インストールが完了したら下記のsdkコマンドが実行可能となる
+```
+sdk list java        # 利用可能なJDKの一覧表示
+sdk install java 17  # JDK 17のインストール
+sdk use java 17      # 一時的にJDK 17を使用
+sdk default java 17  # デフォルトのJDKを17に設定
+```
+
+よく分からんが生成AIでは下記のような永続化の注意事項もコメントしてくれた
+```
+source ~/.sdkman/bin/sdkman-init.sh を毎回手動で実行しないために、~/.bashrc や ~/.zshrc に以下を追記しておくと便利です：
+
+# SDKMAN! 初期化
+[[ -s "$HOME/.sdkman/bin/sdkman-init.sh" ]] && source "$HOME/.sdkman/bin/sdkman-init.sh"
+```
+
+## pathを通す
+
+Java の JDK（Java Development Kit）のパスを「通す」とは、環境変数に JDK のパスを設定することで、ターミナルやコマンドプロンプトから java や javac コマンドを使えるようにすることです。
+
+OSによってやり方が異なるので、それぞれ説明します。
+
+✅ Windows の場合（例：JDK 17）
+1. JDK のインストール先を確認  
+たとえば：
+```
+C:\Program Files\Java\jdk-17
+```
+2. 環境変数の設定手順
+Windowsキー + R → 「sysdm.cpl」入力して Enter  
+「システムのプロパティ」画面の「詳細設定」タブを開く  
+「環境変数」ボタンをクリック  
+「システム環境変数」セクションで以下を設定：  
+
+* JAVA_HOME を追加
+  * 変数名：JAVA_HOME
+  * 変数値：C:\Program Files\Java\jdk-17
+
+* Path に %JAVA_HOME%\bin を追加
+  * Path を選んで「編集」→「新規」→ %JAVA_HOME%\bin を追加
+
+3. 反映を確認
+コマンドプロンプトを開いて以下を実行：
+```
+java -version
+javac -version
+```
+バージョン情報が表示されればOK。
