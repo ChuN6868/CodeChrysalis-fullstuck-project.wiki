@@ -130,7 +130,7 @@ mvn -v
 ```
 
 # VSCodeでのSpring boot開発準備
-以下生成AIの回答
+以下生成AIの回答（一部修正）
 ```
 おお、素晴らしいですね！
 JDKとMavenの導入が完了しているなら、**VS CodeでSpring Boot開発を始める準備はほぼ整っています**。
@@ -150,9 +150,12 @@ JDKとMavenの導入が完了しているなら、**VS CodeでSpring Boot開発�
 
 | 拡張機能                           | 用途                             |
 | ------------------------------ | ------------------------------ |
-| **Java Extension Pack**        | Javaのサポート（コンパイル、Lint、デバッグ）     |
-| **Spring Boot Extension Pack** | Spring Bootのサポート（起動、Beans確認など） |
+| **Java Extension Pack**        | Javaのサポート（コンパイル、Lint、デバッグ）【変数名】○○【値】○○     |
+| **Spring Boot Extension Pack** | Spring Bootのサポート（起動、Beans確認など）【変数名】spring-boot.ls.java.home【値】JDKのパス |
 | **Maven for Java**             | pom.xmlをGUIで操作、依存関係追加など        |
+
+// 上記のMaven for Javaは一旦不要
+// Checkstyle for Javaを追加（コードの静的解析ツール）
 
 ---
 
