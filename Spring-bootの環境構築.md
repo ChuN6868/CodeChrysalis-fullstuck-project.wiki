@@ -128,3 +128,145 @@ https://maven.apache.org/download.cgi
 ```
 mvn -v
 ```
+
+# VSCodeでのSpring boot開発準備
+以下生成AIの回答
+```
+おお、素晴らしいですね！
+JDKとMavenの導入が完了しているなら、**VS CodeでSpring Boot開発を始める準備はほぼ整っています**。
+以下に、**VS CodeでSpring Bootアプリケーションを作成・実行するまでの流れ**を、わかりやすくステップごとに説明します。
+
+---
+
+## ✅ 事前準備（必要なもの）
+
+### 1. **VS Code 本体**
+
+* すでにインストール済みであればOK。
+
+### 2. **VS Code 拡張機能（Extensions）**
+
+以下の拡張機能をVS Codeにインストールしてください：
+
+| 拡張機能                           | 用途                             |
+| ------------------------------ | ------------------------------ |
+| **Java Extension Pack**        | Javaのサポート（コンパイル、Lint、デバッグ）     |
+| **Spring Boot Extension Pack** | Spring Bootのサポート（起動、Beans確認など） |
+| **Maven for Java**             | pom.xmlをGUIで操作、依存関係追加など        |
+
+---
+
+## ✅ 開発の流れ：Spring Boot プロジェクト作成～起動まで
+
+---
+
+### 🔹 ステップ1：Spring Initializrでプロジェクト作成
+
+1. VS Code左下のコマンドパレット（`Ctrl+Shift+P`）を開く
+
+2. `Spring Initializr: Generate a Maven Project` を選択
+
+3. 以下の情報を入力（または選択）：
+
+   * Group ID: `com.example`
+   * Artifact ID: `demo`
+   * Dependencies: `Spring Web`, `Spring Boot DevTools`, `Spring Boot Actuator` など（最初は `Spring Web` だけでOK）
+
+4. プロジェクトの保存先を選択 → 自動でプロジェクトが生成され、VS Codeで開かれます。
+
+---
+
+### 🔹 ステップ2：`main()`の確認と実行
+
+生成されたプロジェクトの中に、`DemoApplication.java` があります。
+
+```java
+@SpringBootApplication
+public class DemoApplication {
+    public static void main(String[] args) {
+        SpringApplication.run(DemoApplication.class, args);
+    }
+}
+```
+
+---
+
+### 🔹 ステップ3：アプリケーションの起動
+
+#### 方法1：ターミナルから起動
+
+```bash
+./mvnw spring-boot:run
+```
+
+または
+
+```bash
+mvn spring-boot:run
+```
+
+#### 方法2：VS Codeから直接起動
+
+ファイル内に `▶ Run` や `Run Spring Boot` ボタンが表示されるのでクリック。
+
+---
+
+### 🔹 ステップ4：動作確認
+
+* 起動後、ブラウザで [http://localhost:8080](http://localhost:8080) にアクセス
+* まだ何もルーティングしていないのでエラー画面が出るのはOK
+
+---
+
+### 🔹 ステップ5：コントローラーを作って確認
+
+`src/main/java/com/example/demo/HelloController.java` を作成：
+
+```java
+@RestController
+public class HelloController {
+    @GetMapping("/")
+    public String hello() {
+        return "Hello, Spring Boot!";
+    }
+}
+```
+
+保存して再起動（またはホットリロードされます）。
+
+➡ [http://localhost:8080](http://localhost:8080) にアクセスすると「Hello, Spring Boot!」と表示されるはずです。
+
+---
+
+## ✅ 補足：開発効率UPのための設定
+
+| 機能      | ツール                    | 説明               |
+| ------- | ---------------------- | ---------------- |
+| ホットリロード | `spring-boot-devtools` | 保存するだけで変更が即反映される |
+| デバッグ    | VS Codeのデバッガ           | ブレークポイント設定して実行可能 |
+| API確認   | Postman / curl         | REST APIのテストに便利  |
+
+---
+
+## ✅ トラブルが起きやすいポイント
+
+| 現象           | 原因            | 対処法                              |
+| ------------ | ------------- | -------------------------------- |
+| `mvn` が使えない  | Path設定ミス      | 環境変数 `Path` に Mavenの`bin`を追加     |
+| 起動しない・ポート競合  | 他のアプリが8080使用中 | `application.properties`でポート変更可能 |
+| Javaファイルにエラー | Java拡張機能不足    | `Java Extension Pack`をインストール     |
+
+---
+
+## 🔚 まとめ：VS CodeでSpring Boot開発の流れ
+
+1. VS CodeにJavaとSpring Bootの拡張機能を入れる
+2. Spring Initializrでプロジェクト作成
+3. Mavenでビルド＆起動
+4. コントローラーを作って動作確認
+5. DevToolsやデバッグで効率UP
+
+---
+
+もし、「APIのテスト方法」や「DBとの接続（JPA, MySQLなど）」、「アプリをビルドして配布する方法（jarファイル作成）」などの次のステップも知りたい場合は、どんどん聞いてくださいね！
+```
