@@ -13,7 +13,8 @@ Azureとの相性の良さからMSのOpenJDKを使用。
 ![image](https://github.com/user-attachments/assets/7a20f31a-66a8-4fcd-b0ea-d92a39d97748)
 
 ### msiファイルの実行
-基本的にデフォルト設定のまま進めていくが、カスタムセットアップの画面で「set JAVA_HOME variable」をクリックし、ローカルハードドライブに全てインストールを選択。
+基本的にデフォルト設定のまま進めていくが、カスタムセットアップの画面で「set JAVA_HOME variable」をクリックし、ローカルハードドライブに全てインストールを選択。  
+この設定をすることで自動的に環境変数にJAVA_HOMEのPathを通すことができる。
 
 ### JDKの確認
 下記コマンドを実行し、JDKのバージョンが表示されるかを確認する
