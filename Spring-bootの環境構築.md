@@ -82,3 +82,31 @@ Set-ExecutionPolicy RemoteSigned -Scope CurrentUser
 // 管理者ではないユーザーで実行する
 iwr -useb https://github.com/shyiko/jabba/raw/master/install.ps1 | iex
 ```
+
+
+# Mavenのインストール
+## 公式ホームページからzipファイルを取得
+下記リンク先から、apache-maven-3.9.10-bin.zipをダウンロード  
+https://maven.apache.org/download.cgi
+
+## zipファイルの展開
+好きな場所（例：C:\Program Files\Apache\Maven）にzipファイルを展開  
+展開後（C:\Program Files\Apache\Maven\apache-maven-3.9.10）
+
+## 環境変数の設定
+```
+変数名：MAVEN_HOME
+変数値：展開先のパス（C:\Program Files\Apache\Maven\apache-maven-3.9.10）
+```
+
+## Pathの設定
+```
+// "\"となっている箇所は￥に置き換える
+%MAVEN_HOME%\bin
+```
+
+## 最終確認
+下記コマンドを実行し、Mavenのバージョンが表示されれば完了
+```
+mvn -v
+```
