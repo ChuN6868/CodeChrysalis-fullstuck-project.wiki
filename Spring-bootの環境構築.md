@@ -5,6 +5,23 @@ jdkのインストール方法は主に下記の３種類
 * Jabba経由でのインストール（WindowsのJDKバージョン管理ツール）
 * sdkman経由でのインストール（LinuxのJDKバージョン管理ツール）
 
+## Microsoft公式のOpenJDKの場合
+Azureとの相性の良さからMSのOpenJDKを使用。
+
+### 公式からmsiファイルをダウンロード
+[Microsoftの公式ホームページ](https://learn.microsoft.com/ja-jp/java/openjdk/download)からWindows向けのJDKをダウンロード（X64のmsiファイル）
+![image](https://github.com/user-attachments/assets/7a20f31a-66a8-4fcd-b0ea-d92a39d97748)
+
+### msiファイルの実行
+基本的にデフォルト設定のまま進めていくが、カスタムセットアップの画面で「set JAVA_HOME variable」をクリックし、ローカルハードドライブに全てインストールを選択。
+
+### JDKの確認
+下記コマンドを実行し、JDKのバージョンが表示されるかを確認する
+```
+java -version
+```
+
+
 ## sdkmanの場合
 JDKの切り替えのしやすさと、CLI UIの見やすさからWSLでsdkmanを導入する。
 ※と思っていたが、sdkmanで入れたSDKはLinux仮想環境上にしか入らないので、Windows端末でやるには不適切。
