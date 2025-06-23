@@ -445,3 +445,137 @@ curl -X POST http://localhost:8080/api/users -H "Content-Type: application/json"
 ✨ 補足  
 DBを使わずに最初はメモリ上で簡単に試したいなら、リポジトリやサービスを使わずにControllerだけでもOKです。  
 エラーハンドリングやDTOの導入などは、アプリが複雑になった段階で検討すると良いです。
+
+
+
+# MyBatis×PostgreSQL×Maven
+了解しました！Spring Boot + MyBatis + PostgreSQL を Mavenで構成する場合の具体的なセットアップ例を、完全な形でご紹介します。以下の内容をコピーして始めれば、動作する基本のAPIがすぐに作れます。
+
+✅ 1. pom.xml の記述（Maven用）
+```
+<project xmlns="http://maven.apache.org/POM/4.0.0" ...>
+  <modelVersion>4.0.0</modelVersion>
+
+  <groupId>com.example</groupId>
+  <artifactId>demo</artifactId>
+  <version>0.0.1-SNAPSHOT</version>
+  <packaging>jar</packaging>
+
+  <name>demo</name>
+  <description>Spring Boot + MyBatis + PostgreSQL</description>
+
+  <parent>
+    <groupId>org.springframework.boot</groupId>
+    <artifactId>spring-boot-starter-parent</artifactId>
+    <version>3.2.5</version>
+    <relativePath/>
+  </parent>
+
+  <properties>
+    <java.version>17</java.version> <!-- Java 17推奨 -->
+  </properties>
+
+  <dependencies>
+    <!-- Spring Boot Web -->
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-starter-web</artifactId>
+    </dependency>
+
+    <!-- MyBatis Spring Boot Starter -->
+    <dependency>
+      <groupId>org.mybatis.spring.boot</groupId>
+      <artifactId>mybatis-spring-boot-starter</artifactId>
+      <version>3.0.2</version>
+    </dependency>
+
+    <!-- PostgreSQL JDBC Driver -->
+    <dependency>
+      <groupId>org.postgresql</groupId>
+      <artifactId>postgresql</artifactId>
+      <version>42.7.1</version>
+    </dependency>
+
+    <!-- Optional: Spring Boot DevTools -->
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-devtools</artifactId>
+      <scope>runtime</scope>
+    </dependency>
+
+    <!-- Optional: Lombok -->
+    <dependency>
+      <groupId>org.projectlombok</groupId>
+      <artifactId>lombok</artifactId>
+      <optional>true</optional>
+    </dependency>
+
+    <!-- Spring Boot Test (必要なら) -->
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-starter-test</artifactId>
+      <scope>test</scope>
+    </dependency>
+  </dependencies>
+
+  <build>
+    <plugins>
+      <!-- Spring Boot Maven Plugin -->
+      <plugin>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-maven-plugin</artifactId>
+        <version>3.2.5</version>
+      </plugin>
+    </plugins>
+  </build>
+</project>
+```
+⚙️ 2. PostgreSQL接続設定（application.yml）
+```
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/your_database
+    username: your_user
+    password: your_password
+    driver-class-name: org.postgresql.Driver
+
+mybatis:
+  mapper-locations: classpath:mapper/*.xml
+  type-aliases-package: com.example.demo.model
+```
+※ .properties でも同様に設定可能です。
+
+🧪 3. Mavenコマンド
+以下のコマンドで動作確認ができます。
+```
+// 依存関係のダウンロードとビルド
+mvn clean install
+
+// Spring Bootアプリの起動
+mvn spring-boot:run
+```
+🗂️ フォルダ構成の例
+```
+src/main/java/com/example/demo
+├── DemoApplication.java
+├── controller
+│   └── UserController.java
+├── model
+│   └── User.java
+├── mapper
+│   └── UserMapper.java
+├── service
+│   └── UserService.java
+src/main/resources
+├── application.yml
+└── mapper
+    └── UserMapper.xml
+```
+✅ 次のステップ
+上記でプロジェクトの構成が整ったら：
+
+users テーブルをPostgreSQLに作成
+
+サンプルデータを投入
+
+Controllerから /api/users にアクセスして一覧取得確認
