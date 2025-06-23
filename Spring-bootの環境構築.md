@@ -272,4 +272,176 @@ public class HelloController {
 ---
 
 もし、「APIのテスト方法」や「DBとの接続（JPA, MySQLなど）」、「アプリをビルドして配布する方法（jarファイル作成）」などの次のステップも知りたい場合は、どんどん聞いてくださいね！
+
+
+
+# フォルダ構成
+🌱 Spring Boot REST APIの基本構成  
+📁 1. プロジェクト構成（ディレクトリ構造）
 ```
+src/main/java/com/example/demo
+├── controller
+│   └── UserController.java
+├── model
+│   └── User.java
+├── service
+│   └── UserService.java
+├── repository
+│   └── UserRepository.java
+└── DemoApplication.java
+```
+✅ 2. 必要な依存関係（pom.xml）  
+Spring Initializrで以下を追加：
+```
+Spring Web
+
+Spring Data JPA（データベースと連携するなら）
+
+H2（インメモリDB）またはMySQL/PostgreSQL など
+
+<dependencies>
+    <dependency>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-web</artifactId>
+    </dependency>
+    <!-- 以下はDB使う場合 -->
+    <dependency>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-data-jpa</artifactId>
+    </dependency>
+    <dependency>
+        <groupId>com.h2database</groupId>
+        <artifactId>h2</artifactId>
+        <scope>runtime</scope>
+    </dependency>
+</dependencies>
+```
+
+🧱 3. モデル（Entity）クラス
+```
+package com.example.demo.model;
+
+import jakarta.persistence.*;
+
+@Entity
+public class User {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    private String name;
+    private String email;
+
+    // Getter, Setter
+}
+```
+📚 4. Repository（DAO）
+```
+package com.example.demo.repository;
+
+import com.example.demo.model.User;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+public interface UserRepository extends JpaRepository<User, Long> {
+}
+```
+🔧 5. Serviceクラス（ビジネスロジック）
+```
+package com.example.demo.service;
+
+import com.example.demo.model.User;
+import com.example.demo.repository.UserRepository;
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+import java.util.Optional;
+
+@Service
+public class UserService {
+    private final UserRepository repo;
+
+    public UserService(UserRepository repo) {
+        this.repo = repo;
+    }
+
+    public List<User> findAll() {
+        return repo.findAll();
+    }
+
+    public Optional<User> findById(Long id) {
+        return repo.findById(id);
+    }
+
+    public User save(User user) {
+        return repo.save(user);
+    }
+
+    public void delete(Long id) {
+        repo.deleteById(id);
+    }
+}
+```
+🌐 6. Controllerクラス（RESTエンドポイント）
+```
+package com.example.demo.controller;
+
+import com.example.demo.model.User;
+import com.example.demo.service.UserService;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+
+@RestController
+@RequestMapping("/api/users")
+public class UserController {
+    private final UserService service;
+
+    public UserController(UserService service) {
+        this.service = service;
+    }
+
+    @GetMapping
+    public List<User> getAllUsers() {
+        return service.findAll();
+    }
+
+    @GetMapping("/{id}")
+    public User getUser(@PathVariable Long id) {
+        return service.findById(id).orElseThrow();
+    }
+
+    @PostMapping
+    public User createUser(@RequestBody User user) {
+        return service.save(user);
+    }
+
+    @DeleteMapping("/{id}")
+    public void deleteUser(@PathVariable Long id) {
+        service.delete(id);
+    }
+}
+```
+⚙️ 7. アプリ起動クラス
+```
+package com.example.demo;
+
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+
+@SpringBootApplication
+public class DemoApplication {
+    public static void main(String[] args) {
+        SpringApplication.run(DemoApplication.class, args);
+    }
+}
+```
+🧪 8. 動作確認
+アプリを起動：mvn spring-boot:run
+
+Postman や curl でAPIを叩く：
+```
+curl -X POST http://localhost:8080/api/users -H "Content-Type: application/json" -d '{"name":"Taro", "email":"taro@example.com"}'
+```
+✨ 補足  
+DBを使わずに最初はメモリ上で簡単に試したいなら、リポジトリやサービスを使わずにControllerだけでもOKです。  
+エラーハンドリングやDTOの導入などは、アプリが複雑になった段階で検討すると良いです。
