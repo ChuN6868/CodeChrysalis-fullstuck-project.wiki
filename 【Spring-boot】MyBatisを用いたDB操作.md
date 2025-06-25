@@ -38,7 +38,7 @@ mybatis.type-aliases-package=com.example.demo.domain
 ```
 
 
-## ドメインモデル作成
+## ドメインモデル作成(domain/User.java)
 例）Userテーブルに対応するクラス
 ```
 package com.example.demo.domain;
