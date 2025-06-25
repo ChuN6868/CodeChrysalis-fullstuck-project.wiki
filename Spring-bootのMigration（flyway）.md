@@ -4,9 +4,14 @@ pom.xmlに下記のようにdependencyを追記（場所はどこでもよい）
 ```
 <!-- Migration Tools -->
 <dependency>
-	<groupId>org.flywaydb</groupId>
-	<artifactId>flyway-core</artifactId>
-	<version>11.9.1</version>
+    <groupId>org.flywaydb</groupId>
+    <artifactId>flyway-core</artifactId>
+    <version>10.22.0</version>
+</dependency>
+<dependency>
+    <groupId>org.flywaydb</groupId>
+    <artifactId>flyway-database-postgresql</artifactId>
+    <version>10.22.0</version>
 </dependency>
 ```
 
@@ -16,4 +21,22 @@ application.propertiesに下記を追記
 spring.flyway.enabled=true
 spring.flyway.locations=classpath:db/migration
 spring.flyway.baseline-on-migrate=true
+```
+
+## migrationファイルの作成
+src/main/resources/db/migrationのフォルダを作成し、下記のファイルをその配下に作成
+* V1__create_users_table.sql
+```
+CREATE TABLE users (
+    id SERIAL PRIMARY KEY,
+    name VARCHAR(100),
+    email VARCHAR(100) UNIQUE,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+```
+
+* V2__insert_initial_data.sql
+```
+INSERT INTO users (name, email) VALUES ('Alice', 'alice@example.com');
+INSERT INTO users (name, email) VALUES ('Bob', 'bob@example.com');
 ```
