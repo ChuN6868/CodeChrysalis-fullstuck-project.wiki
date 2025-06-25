@@ -24,7 +24,8 @@ spring.flyway.baseline-on-migrate=true
 ```
 
 ## migrationファイルの作成
-src/main/resources/db/migrationのフォルダを作成し、下記のファイルをその配下に作成
+src/main/resources/db/migrationのフォルダを作成し、下記のファイルをその配下に作成  
+※flywayのmigrationファイル名には命名規則があるので注意が必要
 * V1__create_users_table.sql
 ```
 CREATE TABLE users (
