@@ -39,7 +39,7 @@ mybatis.type-aliases-package=com.example.demo.domain
 
 
 ## ドメインモデル作成(domain/User.java)
-例）Userテーブルに対応するクラス
+例）Userテーブルに対応するクラス（DBのカラムをオブジェクトとして紐づけるためのファイル）
 ```
 package com.example.demo.domain;
 
@@ -94,6 +94,7 @@ public class User {
 ```
 
 ## Mapperインターフェース作成
+selectAllUsersというJavaで作成したメソッドとselect~というSQL文を対応させるためのファイル
 ```
 package com.example.demo.mapper;
 
