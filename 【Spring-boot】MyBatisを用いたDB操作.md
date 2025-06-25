@@ -1,3 +1,34 @@
+# フォルダ構成
+```
+src/
+└─ main/
+   ├─ java/
+   │  └─ com/
+   │     └─ example/
+   │        └─ demo/
+   │           ├─ controller/       ← REST APIのコントローラー層
+   │           │   └─ UserController.java
+   │           │
+   │           ├─ service/          ← ビジネスロジック層
+   │           │   └─ UserService.java
+   │           │
+   │           ├─ repository/       ← DBアクセス層（MyBatisのMapperインターフェース）
+   │           │   └─ UserMapper.java
+   │           │
+   │           ├─ domain/           ← ドメインモデル（エンティティやDTO）
+   │           │   └─ User.java
+   │           │
+   │           └─ DemoApplication.java  ← Spring Bootのメインクラス
+   │
+   └─ resources/
+      ├─ application.properties      ← 設定ファイル
+      ├─ mapper/                     ← MyBatisのSQLマッパーファイル（XML）
+      │   └─ UserMapper.xml
+      └─ db/
+          └─ migration/              ← FlywayのマイグレーションSQLファイル
+
+```
+
 # 設定手順
 ## application.propertiesの編集
 application.propertiesに下記を追加
