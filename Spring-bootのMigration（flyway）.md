@@ -40,3 +40,9 @@ CREATE TABLE users (
 INSERT INTO users (name, email) VALUES ('Alice', 'alice@example.com');
 INSERT INTO users (name, email) VALUES ('Bob', 'bob@example.com');
 ```
+
+## migrationの実行
+下記のコマンドでSpring bootを起動すると自動で実行される
+```
+mvn spring-boot:run
+```
