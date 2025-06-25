@@ -173,7 +173,7 @@ JDKとMavenの導入が完了しているなら、**VS CodeでSpring Boot開発�
 
    * Group ID: `com.example`
    * Artifact ID: `demo`
-   * Dependencies: `Spring Web`, `Spring Boot DevTools`, `Spring Boot Actuator` など（最初は `Spring Web` だけでOK）
+   * Dependencies: `Spring Web`, `MyBatis Framework`, `PostgreSQL Driver` 
 
 4. プロジェクトの保存先を選択 → 自動でプロジェクトが生成され、VS Codeで開かれます。
 
