@@ -1,0 +1,99 @@
+# 設定手順
+## application.propertiesの編集
+application.propertiesに下記を追加
+```
+mybatis.mapper-locations=classpath:mapper/*.xml
+mybatis.type-aliases-package=com.example.demo.domain
+```
+
+
+## ドメインモデル作成
+例）Userテーブルに対応するクラス
+```
+package com.example.demo.domain;
+
+public class User {
+    private Long id;
+    private String name;
+    private String email;
+
+    // getter, setter
+}
+```
+
+## Mapper XMLを作成（src/main/resources/mapper/UserMapper.xml）
+```
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.example.demo.mapper.UserMapper">
+
+  <select id="selectAllUsers" resultType="com.example.demo.domain.User">
+    SELECT id, name, email FROM users
+  </select>
+
+</mapper>
+```
+
+## Mapperインターフェース作成
+```
+package com.example.demo.mapper;
+
+import com.example.demo.domain.User;
+import java.util.List;
+
+public interface UserMapper {
+    List<User> selectAllUsers();
+}
+```
+
+## サービスクラス作成（任意）
+```
+package com.example.demo.service;
+
+import com.example.demo.domain.User;
+import com.example.demo.mapper.UserMapper;
+import org.springframework.stereotype.Service;
+import java.util.List;
+
+@Service
+public class UserService {
+    private final UserMapper userMapper;
+
+    public UserService(UserMapper userMapper) {
+        this.userMapper = userMapper;
+    }
+
+    public List<User> getAllUsers() {
+        return userMapper.selectAllUsers();
+    }
+}
+```
+
+## コントローラ作成（APIのエンドポイント）
+```
+package com.example.demo.controller;
+
+import com.example.demo.domain.User;
+import com.example.demo.service.UserService;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RestController;
+import java.util.List;
+
+@RestController
+public class UserController {
+    private final UserService userService;
+
+    public UserController(UserService userService) {
+        this.userService = userService;
+    }
+
+    @GetMapping("/users")
+    public List<User> getUsers() {
+        return userService.getAllUsers();
+    }
+}
+```
+これでGET /users でDBからユーザ一覧を取得してJSONで返せます！
