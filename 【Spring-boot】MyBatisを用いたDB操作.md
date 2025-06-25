@@ -78,6 +78,7 @@ public class User {
 ```
 
 ## Mapper XMLを作成（src/main/resources/mapper/UserMapper.xml）
+selectAllUsersというJavaで作成したメソッドとselect~というSQL文を対応させるためのファイル
 ```
 <?xml version="1.0" encoding="UTF-8" ?>
 <!DOCTYPE mapper
@@ -94,7 +95,7 @@ public class User {
 ```
 
 ## Mapperインターフェース作成
-selectAllUsersというJavaで作成したメソッドとselect~というSQL文を対応させるためのファイル
+XMLファイルで設定したidと同じ名前のメソッドを定義し、紐づけるため
 ```
 package com.example.demo.mapper;
 
@@ -107,6 +108,9 @@ public interface UserMapper {
 ```
 
 ## サービスクラス作成（任意）
+Mapperインターフェースをコントローラーから直接呼び出してもいいので任意となっている。  
+ただし、ビジネスロジックが増えたり、処理が複雑になる場合は、サービス層を設けることで役割を分けやすく、保守性が高まる。  
+※DB操作以外の処理（計算や検証など）をここでまとめるのが一般的。
 ```
 package com.example.demo.service;
 
@@ -154,3 +158,13 @@ public class UserController {
 }
 ```
 これでGET /users でDBからユーザ一覧を取得してJSONで返せます！
+
+## 処理のイメージ
+```
+クライアント（ブラウザやPostman）
+    ↓ HTTPリクエスト
+UserController  ---呼び出し--->  UserService  ---呼び出し--->  UserMapper  ---実行--->  DB
+    ↑                                        ↑                            ↑
+    ↓ HTTPレスポンス                           DBからの結果を返す              SQLの結果
+
+```
