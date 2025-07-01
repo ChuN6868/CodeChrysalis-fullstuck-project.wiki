@@ -85,7 +85,8 @@ selectAllUsersというJavaで作成したメソッドとselect~というSQL文�
   PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
   "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 
-<mapper namespace="com.example.demo.mapper.UserMapper">
+<!-- namespaceはUserMapper.javaの完全修飾クラス名と一致させること -->
+<mapper namespace="com.example.demo.repository.UserMapper">
 
   <select id="selectAllUsers" resultType="com.example.demo.domain.User">
     SELECT id, name, email FROM users
