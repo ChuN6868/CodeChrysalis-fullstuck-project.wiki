@@ -37,3 +37,30 @@ export class SampleComponent {
   border-radius: 8px;
 }
 ```
+
+## 縦横スクロールの作成方法
+component.htmlに下記のように記載
+```
+<div class="scroll-area">
+  <div style="width: 2200px; height: 800px; background: lightgray"></div>
+</div>
+```
+
+cssに下記のように記載
+```
+.scroll-area {
+  border: 1px solid #333;
+
+  /* 縦の画面サイズ100%が100vh */
+  height: calc(100vh - 220px);
+
+  /* 中身がはみ出たときだけスクロールバー表示 */
+  overflow: auto;
+
+  /* overflow: scroll 常にスクロールバーを表示（中身に関係なく） */
+  /* overflow-x 横スクロールのみ制御 */
+  /* overflow-y 縦スクロールのみ制御 */
+}
+```
+
+自動的に縦横のスクロールバーが出現し、スクロール可能となる。
