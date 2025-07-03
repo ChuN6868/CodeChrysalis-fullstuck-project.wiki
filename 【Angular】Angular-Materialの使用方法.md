@@ -21,7 +21,17 @@ import { MatButtonModule } from '@angular/material/button';
 <button mat-raised-button color="primary">決定ボタン</button>
 ```
 
-もしcssで作成したclassを追記しても色の変更がされない場合は下記のようにcssを書く
+※colorにprimaryを設定しても色が変わらない場合はangular.jsonの下記を確認
+```
+// build.options.stylesの箇所が下記のようになっていることを確認
+// 特に必要はないが、test.options.stylesにも同様の記載をしておくのが良いかも
+"styles": [
+  "src/styles.css",
+  "node_modules/@angular/material/prebuilt-themes/indigo-pink.css" // ←たいていの場合、この記載が不足している
+],
+```
+
+※cssで作成したclassを追記しても色の変更がされない場合は下記のようにcssを書く
 ```
 // !importantを追記することでAngular Materialの設定を上書きできるようになる
 .success-button {
