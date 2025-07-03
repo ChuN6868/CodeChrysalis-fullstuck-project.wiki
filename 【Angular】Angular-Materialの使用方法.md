@@ -1,0 +1,90 @@
+# 環境構築
+そのうち調べる。npmのインストールやngコマンドでのインストールがあるみたいだが、package.jsonやnode_modulesにmaterialの記載があり、angular.jsonにテーマが記載されていれば運用できた。
+
+# 各機能の使い方
+## ボタン系
+最低限、component.tsに下記の記載が必要。
+```
+import { MatButtonModule } from '@angular/material/button';
+
+@Component({
+  imports: [
+    MatButtonModule,
+  ],
+})
+```
+
+その後、component.htmlに下記のように記載
+```
+// colorは種類が少ないので、代わりにclassで自分で定義も可
+// disabledを追記することで非活性にできる
+<button mat-raised-button color="primary">決定ボタン</button>
+```
+
+もしcssで作成したclassを追記しても色の変更がされない場合は下記のようにcssを書く
+```
+// !importantを追記することでAngular Materialの設定を上書きできるようになる
+.success-button {
+  background-color: #4caf50 !important;
+  color: white !important;
+}
+
+.success-button:hover {
+  background-color: #43a047 !important;
+}
+```
+
+## テーブル系
+最低限、component.tsに下記の記載が必要。
+```
+import { MatTableModule } from '@angular/material/table';
+
+@Component({
+  imports: [
+    MatTableModule,
+  ],
+})
+export class SampleComponent {
+  displayedColumns: string[] = ['position', 'name', 'weight', 'symbol'];
+  dataSource = [
+    { position: '1', name: '水素', weight: 1.0079, symbol: 'H' },
+    { position: '2', name: 'ヘリウム', weight: 4.0026, symbol: 'He' },
+  ];
+}
+// 値を入れたくないセルがあれば、name: '水素'の箇所を削除すれば消えてくれる
+```
+
+その後、component.htmlに下記のように記載
+```
+<table mat-table [dataSource]="dataSource" class="mat-elevation-z8">
+  <!-- Position Column -->
+  <ng-container matColumnDef="position">
+    <th mat-header-cell *matHeaderCellDef>ポジション</th>
+    <td mat-cell *matCellDef="let element">{{ element.position }}</td>
+  </ng-container>
+
+// ボタンをテーブル内に配置したい場合は、下記の要に記載
+  <!-- Name Column -->
+  <ng-container matColumnDef="name">
+    <th mat-header-cell *matHeaderCellDef></th>
+    <td mat-cell *matCellDef="let element">
+      <button mat-raised-button class="success-button">登録</button>
+    </td>
+  </ng-container>
+
+  <!-- Weight Column -->
+  <ng-container matColumnDef="weight">
+    <th mat-header-cell *matHeaderCellDef></th>
+    <td mat-cell *matCellDef="let element">{{ element.weight }}</td>
+  </ng-container>
+
+  <!-- Symbol Column -->
+  <ng-container matColumnDef="symbol">
+    <th mat-header-cell *matHeaderCellDef>記号</th>
+    <td mat-cell *matCellDef="let element">{{ element.symbol }}</td>
+  </ng-container>
+
+  <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+  <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+</table>
+```
