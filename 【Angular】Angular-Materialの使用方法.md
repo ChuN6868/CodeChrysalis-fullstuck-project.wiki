@@ -98,3 +98,7 @@ export class SampleComponent {
   <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
 </table>
 ```
+
+## アコーディオン系
+下記の公式ページが参考になるかも  
+https://v18.material.angular.dev/components/expansion/overview
