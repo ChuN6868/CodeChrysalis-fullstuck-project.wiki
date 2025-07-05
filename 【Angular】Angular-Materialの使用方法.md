@@ -213,4 +213,9 @@ mat-icon {
 mat-icon.rotated {
   transform: rotate(180deg); /* expand_more → expand_less に見える */
 }
+
+// transition | CSSのプロパティにアニメーション的な変化を加える設定
+// transform | transformプロパティ（回転・拡大縮小など）の変化にアニメをつける
+// 0.3s | 変化にかける時間：0.3秒でアニメーションが完了する
+// ease | アニメーションの速度カーブ（最初と最後がなめらか、中間が速め）
 ```
