@@ -188,5 +188,5 @@ component.htmlに下記を記述
 <mat-icon>check_circle_outline</mat-icon>
 ```
 
-アイコンリストは下記のリンク先などを参照
+アイコンリストは下記のリンク先などを参照  
 https://www.angularjswiki.com/angular/angular-material-icons-list-mat-icon-list/
