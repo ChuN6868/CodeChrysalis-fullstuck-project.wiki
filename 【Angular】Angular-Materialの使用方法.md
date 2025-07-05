@@ -7,6 +7,16 @@ npm install @angular/material@18.2.14 @angular/cdk@18.2.14
 // 最終的にpackage.jsonやnode_modulesにmaterialの記載があり、angular.jsonにテーマが記載されていれば運用できる
 ```
 
+angular.jsonを下記のように修正
+```
+// build.options.stylesの箇所を下記のように修正
+// 特に必要はないが、test.options.stylesにも同様の記載をしておくのが良いかも
+"styles": [
+  "src/styles.css",
+  "node_modules/@angular/material/prebuilt-themes/indigo-pink.css" // ←これ
+],
+```
+
 # 各機能の使い方
 ## ボタン系
 最低限、component.tsに下記の記載が必要。
