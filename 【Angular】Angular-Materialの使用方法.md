@@ -190,3 +190,27 @@ component.htmlに下記を記述
 
 アイコンリストは下記のリンク先などを参照  
 https://www.angularjswiki.com/angular/angular-material-icons-list-mat-icon-list/
+
+## アコーディオン×アイコン
+アコーディオンのタイトルに「展開・折り畳み」のアイコンを追加し、アイコンの回転をできるようにする  
+component.htmlの<mat-panel-description>を修正
+```
+<mat-expansion-panel-header>
+    <mat-panel-title> This is the expansion title </mat-panel-title>
+    <!-- ↓アコーディオンの補足情報を書ける場所だが、今回はここにアイコンを配置 -->
+    <mat-panel-description>
+        <mat-icon [class.rotated]="panel.expanded">expand_more</mat-icon>
+    </mat-panel-description>
+</mat-expansion-panel-header>
+```
+
+style.cssに追記
+```
+mat-icon {
+  transition: transform 0.3s ease;
+}
+
+mat-icon.rotated {
+  transform: rotate(180deg); /* expand_more → expand_less に見える */
+}
+```
