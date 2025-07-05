@@ -187,3 +187,6 @@ component.htmlに下記を記述
 // チェックサークルのアイコン
 <mat-icon>check_circle_outline</mat-icon>
 ```
+
+アイコンリストは下記のリンク先などを参照
+https://www.angularjswiki.com/angular/angular-material-icons-list-mat-icon-list/
