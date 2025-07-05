@@ -221,3 +221,26 @@ mat-icon.rotated {
 // 0.3s | 変化にかける時間：0.3秒でアニメーションが完了する
 // ease | アニメーションの速度カーブ（最初と最後がなめらか、中間が速め）
 ```
+
+panel.expandedとrotatedクラスの関係性
+```
+[class.rotated]="panel.expanded"
+→ これは「panel.expanded が true のとき、rotated クラスを付ける」というAngularの構文です。
+
+panel.expanded
+→ これは <mat-expansion-panel> が現在展開されているかどうかを示す 内部の状態プロパティです（Angular Materialが提供）
+
+## 処理の流れ
+初期状態（折りたたまれている） → panel.expanded === false
+
+クラス rotated は付かない
+
+transform: none → ▼ 表示
+
+アコーディオンをクリックして展開
+→ panel.expanded === true
+
+rotated クラスが付く
+
+transform: rotate(180deg) が有効 → ▼ がくるっと回転して ▲ 風になる
+```
