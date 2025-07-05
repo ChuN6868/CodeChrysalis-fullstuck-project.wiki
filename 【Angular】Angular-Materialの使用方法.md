@@ -158,3 +158,32 @@ export const appConfig: ApplicationConfig = {
   ]
 };
 ```
+
+## アイコン系
+
+index.htmlに下記を追加
+```
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+```
+
+component.tsに下記を追加
+```
+import { ChangeDetectionStrategy, Component } from '@angular/core';
+import {MatIconModule} from '@angular/material/icon';
+
+@Component({
+  imports: [
+    MatIconModule
+  ],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+```
+
+component.htmlに下記を記述
+```
+// Homeのアイコン
+<mat-icon aria-hidden="false" aria-label="Example home icon" fontIcon="home"></mat-icon>
+
+// チェックサークルのアイコン
+<mat-icon>check_circle_outline</mat-icon>
+```
