@@ -1,5 +1,11 @@
 # 環境構築
-そのうち調べる。npmのインストールやngコマンドでのインストールがあるみたいだが、package.jsonやnode_modulesにmaterialの記載があり、angular.jsonにテーマが記載されていれば運用できた。
+下記のコマンドでインストールする
+```
+npm install @angular/material@18.2.14 @angular/cdk@18.2.14
+// angular/materialとcdkのバージョンはマイナーバージョンを含めて揃える必要がある
+// angular/materialとcdkのメジャーバージョンはangularのメジャーバージョンと揃える必要がある（今回の場合はv18）
+// 最終的にpackage.jsonやnode_modulesにmaterialの記載があり、angular.jsonにテーマが記載されていれば運用できる
+```
 
 # 各機能の使い方
 ## ボタン系
