@@ -160,7 +160,7 @@ export const appConfig: ApplicationConfig = {
 ```
 
 ### 複数のアコーディオンを設定したい場合
-<mat-accordion>で複数のaccordionを囲むと管理しやすい
+mat-accordionで複数のaccordionを囲むと管理しやすい
 ```
 // multiを定義すると複数同時に展開でき、記述しないとどれか一つしか同時に展開できなくなる
 <mat-accordion multi>
