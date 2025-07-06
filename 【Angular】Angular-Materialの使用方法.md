@@ -80,7 +80,8 @@ export class SampleComponent {
 // 値を入れたくないセルがあれば、name: '水素'の箇所を削除すれば消えてくれる
 ```
 
-その後、component.htmlに下記のように記載
+その後、component.htmlに下記のように記載  
+※class="mat-elevation-z8"はドロップシャドウの強さであり、z0は影なしで、z24が最大の強さとなる（classをそもそも記述しなければ影なしとなるが明示的に書く場合はz0を記述する）
 ```
 <table mat-table [dataSource]="dataSource" class="mat-elevation-z8">
   <!-- Position Column -->
