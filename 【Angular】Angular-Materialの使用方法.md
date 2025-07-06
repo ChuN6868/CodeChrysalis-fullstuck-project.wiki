@@ -213,8 +213,9 @@ component.htmlに下記を記述
 アイコンリストは下記のリンク先などを参照  
 https://www.angularjswiki.com/angular/angular-material-icons-list-mat-icon-list/
 
-## アコーディオン×アイコン
+## アコーディオン×アイコン（自分で細かく設定したい場合）
 アコーディオンのタイトルに「展開・折り畳み」のアイコンを追加し、アイコンの回転をできるようにする  
+※hideToggleを削除すればAngularが用意しているものを使えるので、あくまで自分で設定したい場合の話  
 component.htmlの<mat-panel-description>を修正
 ```
 <mat-expansion-panel hideToggle #panel> // #panelを追加
