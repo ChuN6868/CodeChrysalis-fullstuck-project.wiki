@@ -283,3 +283,26 @@ rotated クラスが付く
 
 transform: rotate(180deg) が有効 → ▼ がくるっと回転して ▲ 風になる
 ```
+
+## テキストボックスの使い方
+参考：https://v18.material.angular.dev/components/form-field/overview  
+component.tsに下記を追加
+```
+import {MatFormFieldModule} from '@angular/material/form-field';
+import {MatInputModule} from '@angular/material/input';
+
+@Component({
+  imports: [
+    MatFormFieldModule,
+    MatInputModule,
+  ],
+})
+```
+
+component.htmlに下記を追加
+```
+<mat-form-field>
+  <mat-label>Textarea</mat-label>
+  <textarea matInput></textarea>
+</mat-form-field>
+```
