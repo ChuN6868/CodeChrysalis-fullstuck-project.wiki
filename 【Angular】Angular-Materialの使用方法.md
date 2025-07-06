@@ -140,7 +140,7 @@ import {MatExpansionModule} from '@angular/material/expansion';
     <p>This is the primary content of the panel.</p>
 </mat-expansion-panel>
 ```
-
+※hideToggleを記述すると「展開・折りたたみ用のアイコンを隠す」という意味になるので基本的には不要
 ※BrowserAnimationsModuleが読み込まれていない場合はエラーが発生するので、provideAnimationsを使ってアニメーションを有効化する必要がある  
 ※main.tsでapp.config.tsをimportしている場合は下記のようにapp.config.tsを修正する
 ```
