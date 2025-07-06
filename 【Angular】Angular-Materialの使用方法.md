@@ -159,6 +159,28 @@ export const appConfig: ApplicationConfig = {
 };
 ```
 
+### 複数のアコーディオンを設定したい場合
+<mat-accordion>で複数のaccordionを囲むと管理しやすい
+```
+// multiを定義すると複数同時に展開でき、記述しないとどれか一つしか同時に展開できなくなる
+<mat-accordion multi>
+    <mat-expansion-panel>
+        <mat-expansion-panel-header>
+            <mat-panel-title> This is the expansion title </mat-panel-title>
+            <mat-panel-description>
+            </mat-panel-description>
+        </mat-expansion-panel-header>
+    </mat-expansion-panel>
+
+    <mat-expansion-panel>
+        <mat-expansion-panel-header>
+            <mat-panel-title>Another Title</mat-panel-title>
+        </mat-expansion-panel-header>
+        <p>Other Content</p>
+    </mat-expansion-panel>
+</mat-accordion>
+```
+
 ## アイコン系
 
 index.htmlに下記を追加
