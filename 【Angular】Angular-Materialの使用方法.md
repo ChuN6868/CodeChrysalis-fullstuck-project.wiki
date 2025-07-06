@@ -301,7 +301,8 @@ import {MatInputModule} from '@angular/material/input';
 
 component.htmlに下記を追加
 ```
-<mat-form-field>
+// appearanceをfillにすると下線だけ、outlineにすると枠線ができる（デフォルトはfill）
+<mat-form-field appearance="fill">
   <mat-label>Textarea</mat-label>
   <textarea matInput></textarea>
 </mat-form-field>
