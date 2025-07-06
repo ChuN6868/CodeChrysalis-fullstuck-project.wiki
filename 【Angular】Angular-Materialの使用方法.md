@@ -49,7 +49,9 @@ import { MatButtonModule } from '@angular/material/button';
 
 ※cssで作成したclassを追記しても色の変更がされない場合は下記のようにcssを書く
 ```
+// （非推奨）
 // !importantを追記することでAngular Materialの設定を上書きできるようになる
+// ただし、buttonにdisabledを設定してもここで設定した色から変わらなくなってしまう
 .success-button {
   background-color: #4caf50 !important;
   color: white !important;
@@ -57,6 +59,19 @@ import { MatButtonModule } from '@angular/material/button';
 
 .success-button:hover {
   background-color: #43a047 !important;
+}
+```
+```
+// （推奨）
+// F12で優先されているstyleを確認したところ、--mdc-protected-button-container-colorの変数を上書きする必要があることが分かった
+// disabledを設定すれば色もdisabledが反映される
+.success-button {
+  --mdc-protected-button-container-color: #4caf50;
+  --mdc-protected-button-label-text-color: white;
+}
+
+.success-button:hover {
+  --mdc-protected-button-container-color: #43a047;
 }
 ```
 
