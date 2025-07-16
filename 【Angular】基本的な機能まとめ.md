@@ -85,3 +85,23 @@ import { RouterLink } from '@angular/router';
   ],
 })
 ```
+
+## 戻るボタンの実装
+component.tsに下記を追加
+```
+import { Component, inject } from '@angular/core';
+import { Location } from '@angular/common';
+
+export class TestComponent {
+  // 戻るボタンの実装
+  private location = inject(Location);
+  goBack(): void {
+    this.location.back();
+  }
+}
+```
+
+component.htmlに下記のように記載
+```
+<button (click)="goBack()">戻る</button>
+```
