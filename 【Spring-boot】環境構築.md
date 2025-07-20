@@ -146,7 +146,7 @@ mvn -v
 3. Spring bootのバージョンを選択（3.4系の最新をセレクト。そうしないとMyBatis Frameworkが選択できない）
 4. 言語を「Java」で選択
 5. グループIDはそのまま「com.example」でエンター（exampleの箇所は自分や組織のドメイン名などにする。もしくはGitHubアカウントなどのユーザー名）
-6. Artifact IDもそのまま「demo」でエンター（これがフォルダ名になってしまう）
+6. Artifact IDもそのまま「demo」でエンター（これがフォルダ名になる。「backend」などにするのがベター）
 7. packaging typeは「War」を選択
 8. Javaのバージョンは「17」を選択
 9. 依存関係（dependencies）には下記３つを選択
