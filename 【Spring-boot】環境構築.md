@@ -130,6 +130,16 @@ mvn -v
 ```
 
 # VSCodeでのSpring boot環境構築
+## 拡張機能のインストール
+以下の拡張機能をVS Codeにインストールする
+```
+| 拡張機能                           | 用途                             |
+| ------------------------------ | ------------------------------ |
+| **Java Extension Pack**        | Javaのサポート（コンパイル、Lint、デバッグ）【変数名】○○【値】○○     |
+| **Spring Boot Extension Pack** | Spring Bootのサポート（起動、Beans確認など）【変数名】spring-boot.ls.java.home【値】JDKのパス |
+| **Checkstyle for Java**             | コードの静的解析ツール        |
+```
+
 ## プロジェクトの作成まで
 1. VSCode左下の歯車⇒コマンドパレットを選択
 2. 「Spring Initializr: Create a Maven Project」を選択
