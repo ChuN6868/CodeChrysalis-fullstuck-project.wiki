@@ -187,11 +187,13 @@ docker-compose up --build
 ## Docker
 ```
 docker --version
+// 実行結果は、Docker version 28.0.1, build 068a01e
 ```
 
 ## Docker compose
 ```
 docker compose version
+// 実行結果は、Docker Compose version v2.33.1-desktop.1
 ```
 
 ## Node.js
@@ -203,11 +205,13 @@ node -v
 ## npm
 ```
 npm -v
+// 実行結果は、10.8.2
 ```
 
 ## Angular CLI
 ```
 ng version
+// 実行結果は、Angular CLI: 18.2.12
 ```
 
 ## Java
