@@ -177,7 +177,11 @@ networks:
 
 ### 🔹 Step 6：動作確認
 ```
+// docker-compose.yml に定義されたサービス（コンテナ）を ビルドして起動 するコマンド
 docker-compose up --build
+
+// 起動中のすべてのサービス（コンテナ）を 停止して削除 するコマンド
+docker-compose down 
 ```
 
 * Angular： http://localhost:4200/
