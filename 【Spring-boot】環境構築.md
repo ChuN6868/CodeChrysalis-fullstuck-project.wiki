@@ -130,7 +130,7 @@ mvn -v
 ```
 
 # VSCodeでのSpring boot環境構築
-## 下記手順で検証済み
+## プロジェクトの作成まで
 1. VSCode左下の歯車⇒コマンドパレットを選択
 2. 「Spring Initializr: Create a Maven Project」を選択
 3. Spring bootのバージョンを選択（3.4系の最新をセレクト。そうしないとMyBatis Frameworkが選択できない）
@@ -141,9 +141,41 @@ mvn -v
 8. Javaのバージョンは「17」を選択
 9. 依存関係（dependencies）には下記３つを選択
   * Spring Web
-  * MyBatis Framework
-  * PostgreSQL Driver
+  * MyBatis Framework // DBを使わないのであれば不要
+  * PostgreSQL Driver // DBを使わないのであれば不要
 
+## HelloWorld（DB使用しない前提）
+下記のフォルダ構成でHelloControllerを作成
+```
+src/main/java/com/example/demo
+├── controller
+│   └── HelloController.java
+└── DemoApplication.java
+```
+
+HelloController.javaの中身を下記のように記述
+```
+package com.example.demo.controller;
+
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+@RestController
+public class HellorController {
+    @GetMapping("/api/hello")
+    public String getHello() {
+        return "Hellor World from Spring Boot";
+    }
+}
+```
+
+Spring bootを起動し、[localhost:8080/api/hello](http://localhost:8080/api/hello)にアクセス
+```
+mvn spring-boot:run
+```
+
+
+# 以下、生成AIの回答（未整理）
 以下生成AIの回答（一部修正）
 ```
 おお、素晴らしいですね！
