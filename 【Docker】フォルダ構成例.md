@@ -192,6 +192,7 @@ ng version
 ## Java
 ```
 java -version
+// 実行結果は、openjdk version "17.0.15" 2025-04-15 LTS
 ```
 
 ## Maven
