@@ -129,33 +129,20 @@ https://maven.apache.org/download.cgi
 mvn -v
 ```
 
-# VSCodeでのSpring boot開発準備
-下記手順で検証済み
-```
-VSCode左下の歯車⇒コマンドパレットを選択
-
-「Spring Initializr: Create a Maven Project」を選択
-
-Spring bootのバージョンを選択（3.4系の最新をセレクト。そうしないとMyBatis Frameworkが選択できない）
-
-言語を「Java」で選択
-
-グループIDはそのまま「com.example」でエンター
-
-Artifact IDもそのまま「demo」でエンター（これがフォルダ名になってしまう）
-
-packaging typeは「War」を選択
-
-Javaのバージョンは「17」を選択
-
-依存関係（dependencies）には下記３つを選択
-
-Spring Web
-
-MyBatis Framework
-
-PostgreSQL Driver
-```
+# VSCodeでのSpring boot環境構築
+## 下記手順で検証済み
+1. VSCode左下の歯車⇒コマンドパレットを選択
+2. 「Spring Initializr: Create a Maven Project」を選択
+3. Spring bootのバージョンを選択（3.4系の最新をセレクト。そうしないとMyBatis Frameworkが選択できない）
+4. 言語を「Java」で選択
+5. グループIDはそのまま「com.example」でエンター（exampleの箇所は自分や組織のドメイン名などにする。もしくはGitHubアカウントなどのユーザー名）
+6. Artifact IDもそのまま「demo」でエンター（これがフォルダ名になってしまう）
+7. packaging typeは「War」を選択
+8. Javaのバージョンは「17」を選択
+9. 依存関係（dependencies）には下記３つを選択
+  * Spring Web
+  * MyBatis Framework
+  * PostgreSQL Driver
 
 以下生成AIの回答（一部修正）
 ```
