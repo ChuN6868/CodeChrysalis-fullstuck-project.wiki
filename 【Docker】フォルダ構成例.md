@@ -1,5 +1,5 @@
 # 環境構築
-生成AIでDockerを用いてチーム開発する際のフォルダ構成例を調べたのでメモ
+Dockerを用いてチーム開発する際のフォルダ構成例
 ## 前提
 下記のようなコマンドだけで誰でも起動でき、端末間の差によって起動できない・できるが発生しないようにする
 ```
@@ -7,6 +7,13 @@ $ git clone https://github.com/dataich/sample-docker.git
 $ cd sample-docker
 $ docker-compose up
 ```
+この場合、ローカルでインストールが必要なものは下記３点のみ
+1. Git
+  * 適当に調べてインストール
+2. Docker
+  * 公式からDocker Desktopをインストール
+3. Docker Compose
+  * 大抵の場合Docker Desktopに組み込まれている
 
 ## フォルダ構成
 フロントはAngular、バックエンドはSpring bootにする場合
