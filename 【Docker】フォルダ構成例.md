@@ -116,6 +116,34 @@ COPY --from=build /app/target/*.jar app.jar
 EXPOSE 8080
 ENTRYPOINT ["java", "-jar", "app.jar"]
 ```
+↓使用しているバージョン的に
+こちらかも
+```
+# ---------- ビルド用ステージ ----------
+FROM maven:3.9.10-eclipse-temurin-17 AS build
+
+WORKDIR /app
+
+# 依存関係のダウンロードをキャッシュするため先にpom.xmlをコピー
+COPY pom.xml .
+RUN mvn dependency:go-offline
+
+# ソースコードをコピーしてビルド
+COPY . .
+RUN mvn clean package -DskipTests
+
+# ---------- 実行用ステージ ----------
+FROM eclipse-temurin:17-jdk
+
+WORKDIR /app
+
+# build ステージから jar ファイルをコピー
+COPY --from=build /app/target/*.war app.war
+
+EXPOSE 8080
+
+ENTRYPOINT ["java", "-jar", "app.war"]
+```
 
 #### 🔸 frontend/Dockerfile（開発用）
 Dockerfile
@@ -128,30 +156,7 @@ COPY . .
 EXPOSE 4200
 CMD ["npm", "start"]
 ```
-* ※ package.json の start に ng serve があることを確認。  
-もしくは下記のよう？
-```
-# Node.js v20.18.0 を使用
-FROM node:20.18.0-alpine
-
-# 作業ディレクトリを作成
-WORKDIR /app
-
-# package.jsonとpackage-lock.jsonを先にコピー
-COPY package*.json ./
-
-# 依存関係をインストール
-RUN npm install
-
-# アプリ全体をコピー
-COPY . .
-
-# ポート4200でサーバを公開（ng serve のデフォルト）
-EXPOSE 4200
-
-# 開発用のコマンド（本番なら build 後に serve などに変更）
-CMD ["npm", "run", "start"]
-```
+* ※ package.json の start に ng serve があることを確認。
 
 ### 🔹 Step 5：docker-compose.yml をルートに作成
 ```
@@ -200,6 +205,7 @@ docker compose version
 ## Node.js
 ```
 node -v
+// 実行結果は、v20.18.0
 ```
 
 ## npm
@@ -221,4 +227,5 @@ java -version
 ## Maven
 ```
 mvn -v
+// 実行結果は、Apache Maven 3.9.10 (5f519b97e944483d878815739f519b2eade0a91d)
 ```
