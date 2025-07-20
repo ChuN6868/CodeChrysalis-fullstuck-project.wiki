@@ -158,6 +158,17 @@ CMD ["npm", "start"]
 ```
 * ※ package.json の start に ng serve があることを確認。
 
+また、package.jsonのstartのscriptを下記のように修正
+```
+ "scripts": {
+    "ng": "ng",
+    "start": "ng serve --host 0.0.0.0", // ←ここ！
+    "build": "ng build",
+    "watch": "ng build --watch --configuration development",
+    "test": "ng test"
+  },
+```
+
 ### 🔹 Step 5：docker-compose.yml をルートに作成
 ```
 version: '3.8'
