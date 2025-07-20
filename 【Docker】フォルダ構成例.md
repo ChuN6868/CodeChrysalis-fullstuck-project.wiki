@@ -162,3 +162,39 @@ docker-compose up --build
 
 * Angular： http://localhost:4200/
 * Spring Boot： http://localhost:8080/
+
+# 確認コマンド
+## Docker
+```
+docker --version
+```
+
+## Docker compose
+```
+docker compose version
+```
+
+## Node.js
+```
+node -v
+```
+
+## npm
+```
+npm -v
+```
+
+## Angular CLI
+```
+ng version
+```
+
+## Java
+```
+java -version
+```
+
+## Maven
+```
+mvn -v
+```
