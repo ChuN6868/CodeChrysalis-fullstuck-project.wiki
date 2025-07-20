@@ -25,31 +25,6 @@ sample-docker/
 
 ```
 
-## dockerファイルの中身
-docker-compose.ymlの中身を下記のように記述
-```
-version: '3.8'
-services:
-  backend:
-    build: ./backend
-    ports:
-      - "8080:8080"
-    networks:
-      - app-network
-    depends_on:
-      - frontend
-
-  frontend:
-    build: ./frontend
-    ports:
-      - "4200:4200"
-    networks:
-      - app-network
-
-networks:
-  app-network:
-```
-
 ## プロジェクトの作成手順
 ### 🔹 Step 1：ルートディレクトリの作成
 ```
@@ -104,20 +79,6 @@ frontend/
 ### 🔹 Step 4：Dockerfile の作成
 #### 🔸 backend/Dockerfile
 Dockerfile
-```
-FROM maven:3.9.6-eclipse-temurin-17 AS build
-WORKDIR /app
-COPY . .
-RUN mvn clean package -DskipTests
-
-FROM eclipse-temurin:17-jdk
-WORKDIR /app
-COPY --from=build /app/target/*.war app.war
-EXPOSE 8080
-ENTRYPOINT ["java", "-jar", "app.war"]
-```
-↓使用しているバージョン的に
-こちらかも
 ```
 # ---------- ビルド用ステージ ----------
 FROM maven:3.9.10-eclipse-temurin-17 AS build
