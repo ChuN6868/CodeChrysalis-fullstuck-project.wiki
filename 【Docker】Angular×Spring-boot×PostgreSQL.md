@@ -60,7 +60,9 @@ services:
     image: postgres:15
     restart: always
     environment:
+      # Dockerコンテナ上で生成するDB名をここで設定
       POSTGRES_DB: ${POSTGRES_DB}
+      # DBのユーザー名およびパスワードの初期値をここで設定
       POSTGRES_USER: ${POSTGRES_USER}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
     ports:
@@ -187,7 +189,8 @@ CMD ["npm", "run", "start"]
 ```
 git clone <your-repo>
 cd <your-repo>
-docker-compose up -d
+docker-compose up --build
+docker-compose down
 ```
 
 動作確認：
