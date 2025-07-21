@@ -184,6 +184,17 @@ Spring bootを起動し、[localhost:8080/api/hello](http://localhost:8080/api/h
 mvn spring-boot:run
 ```
 
+## HelloWorld（PostgreSQLのDB使用する場合）
+application.propertiesに下記のDB接続情報を追加
+```
+spring.application.name=backend
+
+spring.datasource.url=jdbc:postgresql://localhost:5432/<DB名>
+spring.datasource.username=<ユーザー名>
+spring.datasource.password=<パスワード>
+spring.datasource.driver-class-name=org.postgresql.Driver
+spring.jpa.hibernate.ddl-auto=update
+```
 
 # 以下、生成AIの回答（未整理）
 
