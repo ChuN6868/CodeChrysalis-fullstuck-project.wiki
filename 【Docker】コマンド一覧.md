@@ -273,12 +273,5 @@ docker compose up -d --build
 .env のみ修正して --build なしで up すると、反映されないことがあります。
 ```
 
-## まとめ表
-```
-修正したファイル | 再ビルド必要？ | 再起動必要？ | コマンド例
--- | -- | -- | --
-Javaコード（.java/.tsなど） | ✅（手動） | ✅ | mvn package → docker compose up --build
-Dockerfile（変更あり） | ✅（必須） | ✅ | docker compose up --build
-docker-compose.yml | ✅（自動） | ✅ | docker compose up -d --build
-.env | ✅（ほぼ必要） | ✅ | docker compose up -d --build
-```
+## ✅ まとめ表
+<img width="794" height="273" alt="image" src="https://github.com/user-attachments/assets/75b39f3a-b483-4c66-ba64-463e2dbcd836" />
