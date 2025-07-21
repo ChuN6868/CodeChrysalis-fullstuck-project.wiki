@@ -63,16 +63,10 @@ backend/
 
 ### 🔹 Step 3：Angular アプリの作成
 ```
-cd ../
-mkdir frontend
-cd frontend
-ng new my-app --directory . --skip-git
+ng new frontend --standalone
 ```
-※ @angular/cli が必要です。未インストールなら：
-```
-npm install -g @angular/cli
-```
-* 途中で Routing → Yes or No（必要に応じて）
+※ @angular/cli が必要
+
 * CSS or SCSS → お好みで
 
 ```
