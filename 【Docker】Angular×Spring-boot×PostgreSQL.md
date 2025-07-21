@@ -189,8 +189,8 @@ CMD ["npm", "run", "start"]
 ```
 git clone <your-repo>
 cd <your-repo>
-docker-compose up --build
-docker-compose down
+docker compose up --build
+docker compose down
 ```
 
 動作確認：
