@@ -7,9 +7,29 @@
 
 ## 手順
 ### 🔧 docker-compose.ymlの設定
-ルートにdocker-compose.ymlを作成
 
+#### ルートに.envおよび.gitignoreを作成
+.envの作成
 ```
+# PostgreSQL 設定
+POSTGRES_DB=mydb
+POSTGRES_USER=postgres
+POSTGRES_PASSWORD=postgres
+
+# Spring Boot の DB接続設定
+SPRING_DATASOURCE_URL=jdbc:postgresql://db:5432/mydb
+SPRING_DATASOURCE_USERNAME=postgres
+SPRING_DATASOURCE_PASSWORD=postgres
+```
+
+.gitignoreの作成
+```
+.env
+```
+
+#### ルートにdocker-compose.ymlを作成
+```
+# version は削除推奨（Compose V2では不要）
 version: '3.8'
 
 services:
@@ -20,9 +40,9 @@ services:
     networks:
       - app-network
     environment:
-      - SPRING_DATASOURCE_URL=jdbc:postgresql://db:5432/mydb
-      - SPRING_DATASOURCE_USERNAME=postgres
-      - SPRING_DATASOURCE_PASSWORD=postgres
+      - SPRING_DATASOURCE_URL=${SPRING_DATASOURCE_URL}
+      - SPRING_DATASOURCE_USERNAME=${SPRING_DATASOURCE_USERNAME}
+      - SPRING_DATASOURCE_PASSWORD=${SPRING_DATASOURCE_PASSWORD}
     depends_on:
       - db
 
@@ -40,9 +60,9 @@ services:
     image: postgres:15
     restart: always
     environment:
-      POSTGRES_DB: mydb
-      POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
     ports:
       - "5432:5432"
     volumes:
@@ -86,11 +106,13 @@ public class HellorController {
 
 backend/src/main/resources/application.propertiesの修正
 ```
-spring.datasource.url=mydb
-spring.datasource.username=postgres
-spring.datasource.password=postgres
+spring.application.name=backend
+
+spring.datasource.url=${SPRING_DATASOURCE_URL}
+spring.datasource.username=${SPRING_DATASOURCE_USERNAME}
+spring.datasource.password=${SPRING_DATASOURCE_PASSWORD}
+spring.datasource.driver-class-name=org.postgresql.Driver
 spring.jpa.hibernate.ddl-auto=update
-spring.jpa.show-sql=true
 ```
 
 #### Dockerfileの作成
