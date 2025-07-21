@@ -1,4 +1,114 @@
-# 🐳 Docker コマンド チートシート
+# 自分で整理
+## Dockerの流れ
+1. Dockerfileからイメージをビルド
+2. 作成したイメージからコンテナを起動
+
+### イメージのビルド
+下記のようなコマンドでビルドされる
+```
+docker build -t my-backend:latest ./backend
+// docker build -t イメージ名[:タグ] パス
+
+docker images
+// 作成されたイメージ一覧はこのコマンドで確認
+```
+
+### コンテナの起動
+下記のようなコマンドで起動される
+```
+docker run -d --name backend-container my-backend:latest
+// docker run -d --name コンテナ名 イメージ名[:タグ]
+```
+
+## docker composeを使用した際のビルド～起動の流れ
+下記のdocker-compose.ymlを例とする
+```
+# version は削除推奨（Compose V2では不要）
+version: '3.8'
+
+services:
+  backend:
+    build: ./backend
+    ports:
+      - "8080:8080"
+    networks:
+      - app-network
+    environment:
+      - SPRING_DATASOURCE_URL=${SPRING_DATASOURCE_URL}
+      - SPRING_DATASOURCE_USERNAME=${SPRING_DATASOURCE_USERNAME}
+      - SPRING_DATASOURCE_PASSWORD=${SPRING_DATASOURCE_PASSWORD}
+    depends_on:
+      - db
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "4200:4200"
+    networks:
+      - app-network
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+
+  db:
+    image: postgres:15
+    restart: always
+    environment:
+      # Dockerコンテナ上で生成するDB名をここで設定
+      POSTGRES_DB: ${POSTGRES_DB}
+      # DBのユーザー名およびパスワードの初期値をここで設定
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    networks:
+      - app-network
+
+volumes:
+  pgdata:
+
+networks:
+  app-network:
+```
+
+### 1. 依存環境の読み込み
+* .env ファイルや環境変数から${SPRING_DATASOURCE_URL} や ${POSTGRES_USER} などの変数が解決されます。
+  * → Composeファイル内の環境変数が値に置き換わります。
+
+### 2. イメージのビルドフェーズ
+* backend サービス
+  * build: ./backend から ./backend ディレクトリの Dockerfile を使いdocker build 相当の処理でイメージを作成（キャッシュがあればそれを使う）
+
+* frontend サービス
+  * 同様に ./frontend の Dockerfile からイメージをビルド
+
+* db サービス
+  * image: postgres:15 となっているため、Docker Hub などから 公式のPostgresイメージをpullする（ビルドはしない）
+
+### 3. コンテナの作成と起動フェーズ
+* backend、frontend、db の順でコンテナを作成し起動します。
+  * ※ただし、backend は depends_on: - db があるため、まず db コンテナが起動し、db が起動後に backend が起動されます。
+  * （厳密には depends_on は起動順のみ保証で「DBの準備完了」は保証しません）
+* frontend は依存関係がないため独立して起動
+
+### 4. ネットワークとボリュームの設定
+app-network という独自の仮想ネットワークが作成され（存在しなければ）
+→ 各コンテナがこのネットワーク上で通信可能に
+
+pgdata というボリュームが作成され（存在しなければ）
+→ db コンテナのPostgreSQLのデータを永続化
+
+### 5. コンテナの環境変数設定
+各コンテナは environment に記載された値を環境変数として受け取り起動
+
+* 例）
+  * backend はSpring Bootアプリが${SPRING_DATASOURCE_URL} 等のDB接続情報を環境変数で受け取り、接続を行う
+  * db はPostgresの初期DB名、ユーザー、パスワードを設定されて起動
+
+
+# 🐳 Docker コマンド チートシート（生成AIのそのままの内容）
 
 ## 🚀 コンテナ操作
 
