@@ -186,3 +186,99 @@ docker exec -it $(docker ps -qf "name=db") psql -U postgres
 -- | -- | --
 Docker Compose V1 | docker-compose | ❌ 非推奨
 Docker Compose V2 | docker compose | ✅ 推奨
+
+
+# ビルドや起動し直しの考え方
+Docker 開発で「どこを修正したか」によって、何をやり直すべきか（ビルド or 再起動 or 両方）は異なります。
+🎯 目的：修正を 確実に反映させる ためにやるべきことを整理
+以下の4パターンに分けて説明します👇
+
+## 🔁 1. バックエンド内のコード（例：Javaファイル、HTMLなど）を修正した
+💡 よくある修正：
+backend/src/main/java/... のコード変更
+
+Javaのビジネスロジックを直した
+
+ビルド済み .jar を更新したい
+
+✅ 必要な操作：
+再ビルド（MavenやGradleなど）
+
+Dockerイメージの再ビルド
+
+コンテナ再起動
+
+実行例（Mavenの場合）：
+```
+cd backend
+mvn clean package
+cd ..
+docker compose up --build
+```
+
+またはコンテナだけ再起動したい場合：
+```
+docker compose up --build backend
+```
+
+## 🔁 2. バックエンドの Dockerfile を修正した
+💡 よくある修正：
+openjdk:17 → openjdk:21 に変更
+
+JARファイルのコピー先やCMD変更
+
+✅ 必要な操作：
+Dockerイメージを再ビルド（必須）
+
+コンテナを再作成・再起動
+
+実行：
+```
+docker compose up --build backend
+--build を忘れると古いイメージが再利用されるため注意！
+```
+
+## 🔁 3. docker-compose.yml を修正した
+💡 よくある修正：
+ポート変更、ボリューム、環境変数、ネットワーク定義の変更など
+
+✅ 必要な操作：
+docker compose up -d --build
+
+新しい設定でコンテナを再作成します（サービス全体に影響が出る可能性あり）
+
+推奨コマンド：
+```
+docker compose up -d --build
+```
+場合によっては、古い設定が残るのを防ぐために：
+```
+docker compose down
+docker compose up -d --build
+```
+
+## 🔁 4. .env ファイルを修正した
+💡 よくある修正：
+DBの名前やパスワードを変更
+
+Spring Boot の DB接続情報を変更
+
+✅ 必要な操作：
+.env の中身は Dockerイメージのビルド時とコンテナ起動時に使われるため
+→ --build をつけて up し直すのが安全
+
+実行：
+```
+docker compose up -d --build
+.env のみ修正して --build なしで up すると、反映されないことがあります。
+```
+
+## まとめ表
+```
+修正したファイル | 再ビルド必要？ | 再起動必要？ | コマンド例
+-- | -- | -- | --
+Javaコード（.java/.tsなど） | ✅（手動） | ✅ | mvn package → docker compose up --build
+Dockerfile（変更あり） | ✅（必須） | ✅ | docker compose up --build
+docker-compose.yml | ✅（自動） | ✅ | docker compose up -d --build
+.env | ✅（ほぼ必要） | ✅ | docker compose up -d --build
+```
