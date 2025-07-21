@@ -3,10 +3,12 @@
 ローカルにNode.jsもJavaもPostgreSQLも用意せず、Dockerのみで開発環境を用意できるようにする。
 
 ## 前提
+ここではフロント・バックエンドのみのDockerはできる前提でPostgreSQLを追加する場合の話をする
 
 ## 手順
-### 🔧 PostgreSQL サービスの追加方法
-docker-compose.yml の拡張例
+### 🔧 docker-compose.ymlの設定
+ルートにdocker-compose.ymlを作成
+
 ```
 version: '3.8'
 
@@ -55,21 +57,108 @@ networks:
   app-network:
 ```
 
-### ✅ 解説：
 * db サービスを追加：
   * コンテナ名は db（Spring Boot 側の JDBC URL に合わせています）
 * backend の environment に Spring の接続情報を環境変数で渡します
 * depends_on を使うことで、backend は db より後に起動します（ただし完全な起動待ちは行われません。healthcheck を追加すれば厳密に制御可能です）
 * pgdata ボリュームを使ってDBデータを永続化
 
-### 🧪 Spring BootのDB接続確認用プロパティ例
-backend/src/main/resources/application.properties:
+### 🧪 backendの作成
+#### プロジェクトの作成
+* SpringInitializrでプロジェクト作成（SpringWeb、PostgresDriver、MyBatisの依存関係を追加）
+
+#### ファイルの作成
+src/main/java/com/chun/backend/controller/HelloController.javaの作成
 ```
-spring.datasource.url=${SPRING_DATASOURCE_URL}
-spring.datasource.username=${SPRING_DATASOURCE_USERNAME}
-spring.datasource.password=${SPRING_DATASOURCE_PASSWORD}
+package com.chun.backend.controller;
+
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+@RestController
+public class HellorController {
+    @GetMapping("/api/hello")
+    public String getHello() {
+        return "Hellor World from Spring Boot";
+    }
+}
+```
+
+backend/src/main/resources/application.propertiesの修正
+```
+spring.datasource.url=mydb
+spring.datasource.username=postgres
+spring.datasource.password=postgres
 spring.jpa.hibernate.ddl-auto=update
 spring.jpa.show-sql=true
+```
+
+#### Dockerfileの作成
+バックエンドのルートに作成
+```
+# ---------- ビルド用ステージ ----------
+FROM maven:3.9.10-eclipse-temurin-17 AS build
+
+WORKDIR /app
+
+# 依存関係のダウンロードをキャッシュするため先にpom.xmlをコピー
+COPY pom.xml .
+RUN mvn dependency:go-offline
+
+# ソースコードをコピーしてビルド
+COPY . .
+RUN mvn clean package -DskipTests
+
+# ---------- 実行用ステージ ----------
+FROM eclipse-temurin:17-jdk
+
+WORKDIR /app
+
+# build ステージから jar ファイルをコピー
+COPY --from=build /app/target/*.war app.war
+
+EXPOSE 8080
+
+ENTRYPOINT ["java", "-jar", "app.war"]
+```
+
+
+### ✅ frontendの作成
+#### プロジェクトの作成
+下記コマンドで作成
+```
+ng new frontend --standalone
+```
+
+#### ファイル修正
+package.jsonのstartコマンドを下記のように修正
+```
+"start": "ng serve --host 0.0.0.0",
+```
+
+#### Dockerfile作成
+フロントのルートにDockerfileを作成し、中身は下記のようにする
+```
+# Node.js v20.18.0 を使用
+FROM node:20.18.0-alpine
+
+# 作業ディレクトリを作成
+WORKDIR /app
+
+# package.jsonとpackage-lock.jsonを先にコピー
+COPY package*.json ./
+
+# 依存関係をインストール
+RUN npm install
+
+# アプリ全体をコピー
+COPY . .
+
+# ポート4200でサーバを公開（ng serve のデフォルト）
+EXPOSE 4200
+
+# 開発用のコマンド（本番なら build 後に serve などに変更）
+CMD ["npm", "run", "start"]
 ```
 
 ### 🚀 開発者がやること（手順まとめ）
