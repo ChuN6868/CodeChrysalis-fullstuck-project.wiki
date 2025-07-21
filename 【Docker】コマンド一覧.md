@@ -69,3 +69,9 @@ docker compose up --build -d  # 再ビルドしてバックグラウンド起動
 docker compose logs -f        # 全サービスのログをリアルタイム表示
 docker compose exec db psql -U postgres  # PostgreSQLに接続
 docker exec -it $(docker ps -qf "name=db") psql -U postgres
+```
+
+バージョン | コマンド形式 | 推奨度
+-- | -- | --
+Docker Compose V1 | docker-compose | ❌ 非推奨
+Docker Compose V2 | docker compose | ✅ 推奨
