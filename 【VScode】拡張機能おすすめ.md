@@ -1,8 +1,11 @@
-# 一般的な用途
+# 概要
+
+特定の言語に特化した拡張機能ではなく、一般的な用途のものを記載する
 
 ## Japanese Language Pack for Visual Studio Code
-VScodeの日本語拡張パック
-<img width="941" height="195" alt="image" src="https://github.com/user-attachments/assets/25dbc7ef-5656-4407-a0ec-7f7f2c1a1b97" />
+
+VScodeの日本語拡張パック  
+<img width="941" height="195" alt="image" src="https://github.com/user-attachments/assets/25dbc7ef-5656-4407-a0ec-7f7f2c1a1b97" />  
 
 以下、拡張パックを適応させる手順
 1. Microsoftが提供元である、Japanese Language Pack for Visual Studio Code拡張機能をインストール
@@ -10,8 +13,9 @@ VScodeの日本語拡張パック
 3. 再起動後に言語が適応されている
 
 ## Live Share
-他ユーザーとリアルタイムで共同編集可能
-<img width="825" height="183" alt="image" src="https://github.com/user-attachments/assets/41b7a0a1-53dd-49eb-9660-26b60051843e" />
+
+他ユーザーとリアルタイムで共同編集可能  
+<img width="825" height="183" alt="image" src="https://github.com/user-attachments/assets/41b7a0a1-53dd-49eb-9660-26b60051843e" />  
 
 以下、共同編集の手順
 1. Microsoftが提供元である、Live Share拡張機能をインストール
@@ -20,3 +24,18 @@ VScodeの日本語拡張パック
 4. 公開リンクをコピーして、対象者に渡す
 5. 接続を許可する文章がポップアップで来るので許可する
 
+## markdownlint
+マークダウンの静的チェックなど  
+<img width="854" height="175" alt="image" src="https://github.com/user-attachments/assets/51c9f80c-c24d-4acc-b2e8-809a44073995" />
+
+インストール後から即時適応される
+
+## Markdown Preview Enhanced
+
+マークダウンのプレビューを向上  
+<img width="718" height="189" alt="image" src="https://github.com/user-attachments/assets/655d3513-d830-4f9b-b656-8aecb12610a7" />  
+
+以下、プレビューの手順
+1. mdファイルを右クリック
+2. 「ファイルを開くアプリケーションの選択」をクリック
+3. エディター選択で、「Markdown Preview Enhanced」を選択
