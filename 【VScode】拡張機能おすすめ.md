@@ -39,3 +39,22 @@ VScodeの日本語拡張パック
 1. mdファイルを右クリック
 2. 「ファイルを開くアプリケーションの選択」をクリック
 3. エディター選択で、「Markdown Preview Enhanced」を選択
+
+# Java関連
+
+Java向けの拡張機能
+
+## SonarQube for IDE
+
+コーディングエラー、バグ、脆弱性、テストカバレッジ、コードの匂いなど全般に行う静的解析ツール（Java以外にも対応）  
+<img width="1175" height="178" alt="image" src="https://github.com/user-attachments/assets/a1f24bf8-590b-45a3-a1aa-9b885673a324" />
+
+インストール後に自動で適応される
+
+## Checkstyle for Java
+
+コーディング規約のチェック（例：命名規則、インデントなどの浅い範囲）を行う静的解析ツール  
+<img width="858" height="180" alt="image" src="https://github.com/user-attachments/assets/aac9efe5-4248-4066-8ee2-76fd99acc2e5" />
+
+インストール後に自動で適応される
+
