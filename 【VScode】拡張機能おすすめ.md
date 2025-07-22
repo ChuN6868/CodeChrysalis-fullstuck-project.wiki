@@ -1,6 +1,6 @@
-# 概要
+# 共通
 
-特定の言語に特化した拡張機能ではなく、一般的な用途のものを記載する
+特定の言語に特化した拡張機能ではなく、用途が共通のものを記載する
 
 ## Japanese Language Pack for Visual Studio Code
 
