@@ -58,3 +58,16 @@ Java向けの拡張機能
 
 インストール後に自動で適応される
 
+## Java extention Pack
+
+Javaのサポート（コンパイル、Lint、デバッグ）  
+<img width="1021" height="178" alt="image" src="https://github.com/user-attachments/assets/6be05740-cf8f-49e4-9bba-122e4291f5a5" />
+
+インストール後に自動で適応される
+
+## Spring Boot Extension Pack
+
+Spring Bootのサポート（起動、Beans確認など）  
+<img width="758" height="176" alt="image" src="https://github.com/user-attachments/assets/f910f87b-78c4-4f39-9358-7462fccc421c" />
+
+インストール後に自動で適応される
