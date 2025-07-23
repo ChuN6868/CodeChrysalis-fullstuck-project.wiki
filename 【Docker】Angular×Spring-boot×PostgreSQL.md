@@ -162,7 +162,7 @@ ng new frontend --standalone
 ```
 
 #### ファイル修正
-package.jsonのstartコマンドを下記のように修正
+package.jsonのstartコマンドを下記のように修正（localhostからDockerコンテナのフロントにアクセスできないため）
 ```
 "start": "ng serve --host 0.0.0.0",
 ```
@@ -171,12 +171,15 @@ package.jsonのstartコマンドを下記のように修正
 フロントのルートにDockerfileを作成し、中身は下記のようにする
 ```
 # Node.js v20.18.0 を使用
+# Docker hubで使用できるものを確認できる( https://hub.docker.com/_/node/tags )
 FROM node:20.18.0-alpine
 
 # 作業ディレクトリを作成
 WORKDIR /app
 
 # package.jsonとpackage-lock.jsonを先にコピー
+# その他、npm installに必要なものもここでコピー
+# ここでコピーしたものに変更がなければキャッシュが効いて、処理が少なくなる
 COPY package*.json ./
 
 # 依存関係をインストール
