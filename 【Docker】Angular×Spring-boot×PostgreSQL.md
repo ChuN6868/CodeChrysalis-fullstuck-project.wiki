@@ -47,7 +47,14 @@ services:
       - db
 
   frontend:
+    # フロントエンドのDockerfileがある場所を指定
     build: ./frontend
+    # コンテナのimageとtagを指定（今回はtagを指定していないのでlatestとなる）
+    image: devcontainer/frontend
+    # コンテナ名の指定
+    container_name: settlement-authority-frontend
+    # 手動停止（docker stop）以外でコンテナが停止（クラッシュやエラーなど）した場合は自動的に再起動する
+    restart: unless-stopped
     ports:
       - "4200:4200"
     networks:
