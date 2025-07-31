@@ -137,7 +137,7 @@ CMD ["npm", "run", "start"]
 ```
  "scripts": {
     "ng": "ng",
-    "start": "ng serve --host 0.0.0.0", // ←ここ！
+    "start": "ng serve --host 0.0.0.0 --poll=1000", // ←ここ！
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
     "test": "ng test"
