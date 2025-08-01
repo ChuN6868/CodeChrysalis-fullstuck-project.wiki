@@ -120,7 +120,7 @@ WORKDIR /app
 COPY package*.json ./
 
 # 依存関係をインストール
-RUN npm install
+RUN npm ci
 
 # アプリ全体をコピー
 COPY . .
@@ -132,6 +132,7 @@ EXPOSE 4200
 CMD ["npm", "run", "start"]
 ```
 * ※ package.json の start に ng serve があることを確認。
+* ※npm ciはpackage-lock.jsonからnode_moduleを再作成するため、npm installに比べ全員が確実に同じ環境にできる利点がある
 
 また、package.jsonのstartのscriptを下記のように修正
 ```
