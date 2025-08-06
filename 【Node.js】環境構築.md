@@ -7,6 +7,9 @@ https://github.com/coreybutler/nvm-windows/releases
 ↓↓↓nvmが入ったか確認↓↓↓
 nvm version
 
+↓↓↓nvmでインストールされているnode一覧を表示↓↓↓
+nvm ls
+
 ↓↓↓node.jsの22.14.0をインストール↓↓↓
 nvm install 22.14.0
 
