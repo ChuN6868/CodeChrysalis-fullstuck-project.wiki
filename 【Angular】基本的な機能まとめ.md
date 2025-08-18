@@ -105,3 +105,15 @@ component.htmlに下記のように記載
 ```
 <button (click)="goBack()">戻る</button>
 ```
+
+## textareaのサイズ自動調整
+※2025年8月時点では主要ブラウザやCSS仕様でサポートされていないため、SonarQubeの警告が出てしまう。  
+```
+// textareaのclassに下記を適応
+.sample-textarea {
+  resize: vertical;
+  field-sizing: content; // ←これがサポート対象外
+  min-height: 27.2px; // ←最小の高さを設定
+  width: 80%;
+}
+```
