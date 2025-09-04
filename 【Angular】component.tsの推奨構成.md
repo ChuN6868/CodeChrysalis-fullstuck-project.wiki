@@ -28,3 +28,21 @@ export class SomeComponent implements OnInit {
   private loadUser(): void { ... }
 }
 ```
+
+## その他メモ
+- Interfaceはclassよりも上に書くか、そもそも別ファイルで作成する
+```
+export interface SampleModel {
+  /**
+   * サンプル項目１
+   */
+  sampleItem1: string;
+
+  /**
+   * サンプル項目２
+   */
+  sampleItem2: string;
+}
+```
+
+- 関数や変数にはpublicやprivateを定義するのがベストプラクティス（HTMLで使用するものはpublic）
