@@ -1,3 +1,5 @@
+## 最低限の読み取り（～console.logでの出力）の実装
+conponent.tsで下記の関数を作成
 ```code
   /** ファイルのオブジェクト自体の読み取り */
   onFileSelected(event: Event): void {
@@ -29,4 +31,9 @@
     };
     reader.readAsText(file, 'UTF-8');
   }
+```
+
+htmlで下記のコードを記述
+```code
+<input type="file" accept=".csv" (change)="onFileSelected($event)" />
 ```
