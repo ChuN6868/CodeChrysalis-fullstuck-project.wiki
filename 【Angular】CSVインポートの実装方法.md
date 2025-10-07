@@ -1,3 +1,5 @@
+# AngularでのCSVインポート実装
+
 ## 最低限の読み取り（～console.logでの出力）の実装
 conponent.tsで下記の関数を作成
 ```code
@@ -36,4 +38,17 @@ conponent.tsで下記の関数を作成
 htmlで下記のコードを記述
 ```code
 <input type="file" accept=".csv" (change)="onFileSelected($event)" />
+```
+
+## 品質を向上させる場合
+下記観点で品質向上が可能
+1. エラーハンドリングの強化
+2. ファイルバリデーションの強化
+3. 型安全性の向上
+4. CSVパース処理の改善
+5. コードの可読性向上
+
+conponent.tsを下記のように修正
+```code
+
 ```
