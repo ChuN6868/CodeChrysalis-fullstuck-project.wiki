@@ -1,4 +1,5 @@
 ```code
+  /** ファイルのオブジェクト自体の読み取り */
   onFileSelected(event: Event): void {
     const target = event.target as HTMLInputElement;
     const file = target.files?.[0];
