@@ -23,6 +23,22 @@ private loadFeatureFlags(): void {
   this.HogeCsvExportEnabled =
     this.featureFlagService.isEnabled(FEATURE_FLAGS.HOGE_CONTENTS_CSV_EXPORT);
 }
+
+ngOnInit(): void {
+  // FeatureFlagデータのロード完了を待ってから状態確認
+  this.featureFlagService
+    .waitForLoad()
+    .then(() => {
+      this.loadFeatureFlags();
+    })
+    .catch((error) => {
+      console.error('FeatureFlag取得タイムアウト:', error);
+      // タイムアウト時はデフォルトのfalseで実行
+      this.loadFeatureFlags();
+    });
+
+  this.その他関数();
+}
 ```
 
 constants.ts側
