@@ -15,6 +15,26 @@ component.ts側
 ```code
 /** FeatureFlag制御プロパティ */
 HogeCsvExportEnabled = false;
+
+/**
+ * FeatureFlagの状態を確認
+ */
+private loadFeatureFlags(): void {
+  this.HogeCsvExportEnabled =
+    this.featureFlagService.isEnabled(FEATURE_FLAGS.HOGE_CONTENTS_CSV_EXPORT);
+}
+```
+
+constants.ts側
+```code
+/**
+ * Feature Flag定数定義
+ * Feature Flagの識別子を一元管理するための定数
+ */
+export const FEATURE_FLAGS = {
+  /** HOGEコンテンツCSVエクスポート機能 */
+  HOGE_CONTENTS_CSV_EXPORT: 'HogeCsvExport',
+} as const;
 ```
 
 Azure portal側
