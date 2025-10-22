@@ -13,16 +13,11 @@ html側
 
 component.ts側
 ```code
+/** FeatureFlagサービス */
+private featureFlagService = inject(FeatureFlagService);
+
 /** FeatureFlag制御プロパティ */
 HogeCsvExportEnabled = false;
-
-/**
- * FeatureFlagの状態を確認
- */
-private loadFeatureFlags(): void {
-  this.HogeCsvExportEnabled =
-    this.featureFlagService.isEnabled(FEATURE_FLAGS.HOGE_CONTENTS_CSV_EXPORT);
-}
 
 ngOnInit(): void {
   // FeatureFlagデータのロード完了を待ってから状態確認
@@ -38,6 +33,14 @@ ngOnInit(): void {
     });
 
   this.その他関数();
+}
+
+/**
+ * FeatureFlagの状態を確認
+ */
+private loadFeatureFlags(): void {
+  this.HogeCsvExportEnabled =
+    this.featureFlagService.isEnabled(FEATURE_FLAGS.HOGE_CONTENTS_CSV_EXPORT);
 }
 ```
 
