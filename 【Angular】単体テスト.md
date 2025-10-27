@@ -8,6 +8,9 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { HogeComponent } from './hoge.component';
 import { HogeService } from '../../services/hoge/hoge.service';
 import { provideRouter } from '@angular/router';
+import { of } from 'rxjs';
+import { HttpResponse, provideHttpClient } from '@angular/common/http';
+import { GetHogeResponseModel } from '../../services/hoge/getHoge-response.model';
 
 describe('HogeComponent', () => {
   let component: HogeComponent;
@@ -17,7 +20,8 @@ describe('HogeComponent', () => {
   beforeEach(async () => {
     // HogeServiceのモック作成
     mockHogeService = jasmine.createSpyObj('HogeService', [
-      'getHoge',
+      'getHoge', // service.tsに記載されている関数をここに書く
+      'postHoge',
     ]);
 
     await TestBed.configureTestingModule({
