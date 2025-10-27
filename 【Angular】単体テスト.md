@@ -72,6 +72,16 @@ describe('HogeComponent', () => {
         fiscalYear: '2026',
       });
     });
+
+    it('取得したデータがdataSourceに正しく設定されること', () => {
+      // Act: コンポーネントを初期化
+      fixture.detectChanges();
+
+      // Assert: dataSourceが正しく設定されていること
+      expect(component.dataSource.length).toBe(2);
+      expect(component.dataSource[0].hogeName).toBe('ほげ１');
+    });
+
   });
 });
 
