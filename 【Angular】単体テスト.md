@@ -1,6 +1,65 @@
 # spec.tsでの単体テスト
 基本的にはcomponent.tsに記載した関数に対してのテストを実施していく
 
+## 各コードの説明
+* fixture.detectChanges();
+```txt
+fixture.detectChanges()の役割
+Angularの変更検知サイクルを手動で実行
+コンポーネントの初期化（ngOnInitなど）をトリガー
+テンプレートとデータバインディングを更新
+書くべきケース vs 書かないケース
+✅ 書くべきケース
+it('初期化時にジョブポジションを取得すること', () => {
+  fixture.detectChanges(); // ngOnInit()を実行するために必要
+  
+  expect(mockHogeService.getHoge).toHaveBeenCalled();
+});
+❌ 書かないケース
+it('getAllByType - isSetting=trueの場合、設定職位のみが返されること', () => {
+  // fixture.detectChanges(); ← 不要
+  
+  component.dataSource = [...]; // 直接データを設定
+  const result = component.getAllByType(true);
+  
+  expect(result[0].editHoge).toEqual(...);
+});
+現在のspec.tsの状況
+既存のテストを見ると、beforeEachでfixture.detectChanges()を呼んでいません:
+beforeEach(async () => {
+  // ...
+  fixture = TestBed.createComponent(HogeComponent);
+  component = fixture.componentInstance;
+  // fixture.detectChanges(); ← 呼んでいない
+});
+これは意図的な設計で、各itで必要に応じて呼ぶスタイルです。
+推奨アプローチ（このプロジェクトの場合）
+パターン1: ngOnInitや初期化が必要な場合
+it('loadHoge - レスポンスデータをdataSourceに正しく変換すること', () => {
+  fixture.detectChanges(); // ngOnInit → loadHoge を実行
+  
+  expect(component.dataSource.length).toBe(2);
+});
+パターン2: メソッドを直接テストする場合
+it('getAllByType - isSetting=trueの場合', () => {
+  // fixture.detectChanges(); ← 不要
+  
+  component.dataSource = [mockData]; // テストデータを直接設定
+  const result = component.getAllByType(true);
+  
+  expect(result).toBeDefined();
+});
+パターン3: APIエラーをテストする場合
+it('loadHoge - エラー発生時', () => {
+  spyOn(console, 'error'); // エラーログをスパイ
+  mockHogeService.getHoge.and.returnValue(throwError('error'));
+  
+  fixture.detectChanges(); // ngOnInit → エラー発生
+  
+  expect(console.error).toHaveBeenCalled();
+});
+```
+
 ## テストコードの作成
 自動で用意されているspec.tsに下記のように記述していく。
 ```code
