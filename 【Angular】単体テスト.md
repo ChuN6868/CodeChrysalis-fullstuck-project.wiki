@@ -24,6 +24,24 @@ describe('HogeComponent', () => {
       'postHoge',
     ]);
 
+    // デフォルトのモックレスポンスを設定
+    const mockResponse: GetHogeResponseModel = {
+      hogeMngId: 1,
+      hogeList: [
+        {
+          hogeRankId: 1,
+          hogeName: 'ほげ１',
+          hogeFlg: true,
+          hogeSortOrder: 1,
+        },
+      ],
+    };
+
+    // .and.returnValueとは、それより左の関数（getHoge）が呼ばれたら（カッコ）内の指定した値を返すという設定
+    mockHogeService.getHoge.and.returnValue(
+      of(new HttpResponse({ status: 200, body: mockResponse }))
+    );
+
     await TestBed.configureTestingModule({
       imports: [HogeComponent],
       providers: [
