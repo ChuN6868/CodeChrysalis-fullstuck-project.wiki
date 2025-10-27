@@ -29,6 +29,7 @@ describe('HogeComponent', () => {
       providers: [
         { provide: HogeService, useValue: mockHogeService },
         provideRouter([]),
+        provideHttpClient(),
       ],
     }).compileComponents();
 
@@ -38,6 +39,18 @@ describe('HogeComponent', () => {
 
   it('HogeComponentが作成されること', () => {
     expect(component).toBeTruthy();
+  });
+
+  describe('ngOnInit', () => {
+    it('初期化時にジョブポジションを取得すること', () => {
+      // Act: コンポーネントを初期化
+      fixture.detectChanges();
+
+      // Assert: getJobPositionが呼び出されたこと
+      expect(mockJobPositionService.getJobPosition).toHaveBeenCalledWith({
+        fiscalYear: '2026',
+      });
+    });
   });
 });
 
