@@ -62,12 +62,13 @@ describe('HogeComponent', () => {
   });
 
   describe('ngOnInit', () => {
-    it('初期化時にジョブポジションを取得すること', () => {
+    it('初期化時にほげを取得すること', () => {
       // Act: コンポーネントを初期化
       fixture.detectChanges();
 
-      // Assert: getJobPositionが呼び出されたこと
-      expect(mockJobPositionService.getJobPosition).toHaveBeenCalledWith({
+      // Assert: getHogeが呼び出されたこと
+      // 今回の場合、fiscalYearはサービスで固定値で決まっていた
+      expect(mockHogeService.getHoge).toHaveBeenCalledWith({
         fiscalYear: '2026',
       });
     });
