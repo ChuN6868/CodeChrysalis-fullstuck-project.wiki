@@ -120,7 +120,8 @@ describe('HogeComponent', () => {
     expect(component).toBeTruthy();
   });
 
-  describe('ngOnInit', () => {
+  // ngOnInitとそこで呼び出される関数で差が無いなら統合すべき
+  describe('ngOnInit / loadHoge', () => {
     it('初期化時にほげを取得すること', () => {
       // Act: コンポーネントを初期化
       fixture.detectChanges();
