@@ -38,6 +38,7 @@ describe('HogeComponent', () => {
     };
 
     // .and.returnValueとは、それより左の関数（getHoge）が呼ばれたら（カッコ）内の指定した値を返すという設定
+    // Junitでいうwhenのようなもの
     mockHogeService.getHoge.and.returnValue(
       // この場合、Httpステータスが200、bodyがmockResponseで設定した値が返る
       of(new HttpResponse({ status: 200, body: mockResponse }))
