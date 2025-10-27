@@ -39,4 +39,7 @@ describe('HogeComponent', () => {
 ```
 
 ## テストコードの実行
-npm run testを実行
+package.jsonのscripts内に`"test": "ng test --watch=false --browsers=ChromeHeadless",`を追加し、下記コマンドを実行
+```cmd
+npm run test
+```
