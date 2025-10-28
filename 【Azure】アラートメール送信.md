@@ -12,4 +12,4 @@ union exceptions, traces
 | where cloud_RoleName == "www-HOGEHOGE-backend-p(←WebAppsのリソース名)"
 ```
 ## 補足
-作成したKQLは、「Application Insights」のリソースにて、監視 > ログ > KQLモード で検証ができる
+作成したKQLは、「Application Insights」のリソースにて、監視 > ログ > 簡易モード⇒KQLモード で検証ができる
