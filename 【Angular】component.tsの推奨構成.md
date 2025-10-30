@@ -23,7 +23,7 @@ export class SomeComponent implements OnInit {
     this.loadUser();
   }
 
-  // 5. その他のメソッド
+  // 5. その他のメソッド（public, protected, privateの順で上から書く）
   public updateUser(): void { ... }
   private loadUser(): void { ... }
 }
