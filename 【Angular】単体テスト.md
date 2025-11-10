@@ -28,6 +28,18 @@
 ・privateメソッド
 ```
 
+## private変数やメソッドの呼び出し方
+大前提として、publicメソッド経由では呼び出すことができるが、それ以外の方法を記述する。
+```code
+// ng例（privateのhogeItemIdList変数を呼び出そうとしているがエラーとなる）
+component.hogeItemIdList = [1, 2];
+
+// ok例（一旦componentのデータ型をunknownにし、その後、よく分からないが使いたいデータ型に再度型定義するらしい）
+(
+  component as unknown as { hogeItemIdList: number[] }
+).hogeItemIdList = [1, 2];
+```
+
 ## 各コードの説明
 * fixture.detectChanges();
 ```txt
