@@ -29,6 +29,8 @@ git pull origin main
 // ローカルのmainからローカルのfeatureにマージ
 git checkout feature/xxxxx-xxxxx
 git merge main
+⇒もしコンフリクト中のmergeをキャンセルしたい場合は下記コマンド
+git merge --abort
 
 ※共通で使用しているファイルなどは大抵コンフリクトが発生する
 →VS codeで両方の変更内容を確認し、手動でコンフリクトしているファイルを修正する
