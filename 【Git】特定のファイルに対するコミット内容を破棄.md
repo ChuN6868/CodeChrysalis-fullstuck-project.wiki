@@ -10,3 +10,23 @@ git checkout HEAD~1 -- frontend/hoge/hoge.ts
 git add frontend/hoge/hoge.ts
 git commit -m "hoge.tsを一つ前の状態に戻した。"
 ```
+
+## 特定のコミットIDを指定してファイルを戻す方法
+```cmd
+# 例: コミットID abc1234 の時点の hoge.ts に戻す
+git checkout abc1234 -- frontend/hoge/hoge.ts
+
+# ↑フルハッシュでも短縮ハッシュでもOK
+# git checkout a3f5c8d -- frontend/hoge/hoge.ts
+# git checkout a3f5c8d1e9f2b4a -- frontend/hoge/hoge.ts
+
+# 以下コミット手順は上記と同様
+# コミットIDはVSCODEの、ソース管理 > グラフ > 該当コミットを右クリック > コミットIDのコピー、で取得可能
+# もしくは、下記コマンドで取得可能
+
+# コミット履歴を見る
+git log --oneline
+
+# 特定ファイルの履歴を見る
+git log --oneline frontend/hoge/hoge.ts
+```
