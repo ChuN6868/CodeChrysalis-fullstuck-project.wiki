@@ -23,6 +23,8 @@ VSCODEで行う前提で記載する
 ## 構造の例
 class配下は下記のようになる（Controllerのクラスをテストする場合）
 ```code
+@ExtendWith(MockitoExtension.class)
+class HogeControllerTest {
 @InjectMocks
 // テスト対象
 HogeController hogeController;
@@ -49,5 +51,6 @@ void 正常系_メソッド名_○○の場合_○○が発生すること() {
 @Test
 void 異常系_メソッド名_○○の場合_○○が発生すること() {
 ~~~~~~~~~~~~~~
+}
 }
 ```
