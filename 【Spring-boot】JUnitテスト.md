@@ -36,11 +36,18 @@ HogeServiceImpl hogeServiceImpl;
 @Test
 void 正常系_メソッド名_○○の場合_○○が返却されること() {
 // Given 事前に必要なデータや状態を準備する
-~~~~~~~~~~~~~~
+// 以下、一般的なGivenの内容
+1. Requestモデルの作成
+2. mockResponseデータの作成
+3. when(サービスが呼ばれたとき、mockResponseを返す設定)
+
 // When 実行する
-~~~~~~~~~~~~~~
+// 以下、一般的なWhenの内容
+1. InjectMocksで設定したhogeController.hogeMethod(request)を呼び出し、result変数に結果を格納
+
 // Then 結果を検証する
-~~~~~~~~~~~~~~
+// 以下、一般的なThenの内容
+1. result変数に格納された値を、AssertAllを用いて期待値と比較
 }
 
 @Test
