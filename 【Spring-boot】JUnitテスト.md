@@ -23,6 +23,7 @@ VSCODEで行う前提で記載する
 ## 構造の例
 class配下は下記のようになる（Controllerのクラスをテストする場合）
 ```code
+// 下記でimportするのは、org.mockito.junit.jupiter.MockitoExtensionの方
 @ExtendWith(MockitoExtension.class)
 class HogeControllerTest {
 @InjectMocks
