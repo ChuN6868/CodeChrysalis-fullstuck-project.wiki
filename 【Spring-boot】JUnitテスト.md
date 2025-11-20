@@ -20,13 +20,15 @@ VSCODEで行う前提で記載する
 1. 各voidの左側に緑色の▽ボタンが表示されるのでそちらを押下すると実行される
 
 ## 構造の例
-class配下は下記のようになる
+class配下は下記のようになる（Controllerのクラスをテストする場合）
 ```code
 @InjectMocks
-~~~~~~~~~~~~~~
+// テスト対象
+HogeController hogeController;
 
 @Mock
-~~~~~~~~~~~~~~
+// テストの範囲から外してモックで代用するもの（Serviceのテストはそっちのテストファイルで実施）
+HogeServiceImpl hogeServiceImpl;
 
 @Test
 void 正常系_メソッド名_○○の場合_○○が返却されること() {
