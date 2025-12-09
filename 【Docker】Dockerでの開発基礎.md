@@ -111,6 +111,7 @@ ENTRYPOINT ["java", "-jar", "app.war"]
 Dockerfile
 ```
 # Node.js v20.18.0 を使用
+# 使用可能なバージョンはDockerHubから確認可能（DockerDesktopのサイドバー）
 FROM node:20.18.0-alpine
 
 # 作業ディレクトリを作成
