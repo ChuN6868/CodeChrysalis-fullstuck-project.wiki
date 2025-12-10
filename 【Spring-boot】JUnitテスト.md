@@ -22,43 +22,61 @@ VSCODEで行う前提で記載する
 
 ## 構造の例
 class配下は下記のようになる（Controllerのクラスをテストする場合）
-```code
+```java
 // 下記でimportするのは、org.mockito.junit.jupiter.MockitoExtensionの方
 @ExtendWith(MockitoExtension.class)
 class HogeControllerTest {
-@InjectMocks
-// テスト対象
-HogeController hogeController;
+    @InjectMocks
+    // テスト対象
+    HogeController hogeController;
 
-@Mock
-// テストの範囲から外してモックで代用するもの（Serviceのテストはそっちのテストファイルで実施）
-HogeServiceImpl hogeServiceImpl;
+    @Mock
+    // テストの範囲から外してモックで代用するもの（Serviceのテストはそっちのテストファイルで実施）
+    HogeServiceImpl hogeServiceImpl;
 
-@Test
-void 正常系_メソッド名_○○の場合_○○が返却されること() {
-// Given 事前に必要なデータや状態を準備する
-// 以下、一般的なGivenの内容
-1. Requestモデルの作成
-2. mockResponseデータの作成
-3. when(サービスが呼ばれたとき、mockResponseを返す設定)
+    @Nested
+    @DisplayName("getHogeメソッド")
+    class GetHogeTest {
+        @Test
+        void 正常系_○○の場合_○○が返却されること() {
+        // Given 事前に必要なデータや状態を準備する
+        // 以下、一般的なGivenの内容
+        1. Requestモデルの作成
+        2. mockResponseデータの作成
+        3. when(サービスが呼ばれたとき、mockResponseを返す設定)
 
-// When 実行する
-// 以下、一般的なWhenの内容
-1. InjectMocksで設定したhogeController.hogeMethod(request)を呼び出し、result変数に結果を格納
+        // When 実行する
+        // 以下、一般的なWhenの内容
+        1. InjectMocksで設定したhogeController.hogeMethod(request)を呼び出し、result変数に結果を格納
 
-// Then 結果を検証する
-// 以下、一般的なThenの内容
-1. result変数に格納された値を、AssertAllを用いて期待値と比較
-}
+        // Then 結果を検証する
+        // 以下、一般的なThenの内容
+        1. result変数に格納された値を、AssertAllを用いて期待値と比較
+        }
 
-@Test
-void 正常系_メソッド名_○○の場合_○○が発生すること() {
-~~~~~~~~~~~~~~
-}
+        @Test
+        void 正常系_○○の場合_○○が発生すること() {
+        ~~~~~~~~~~~~~~
+        }
 
-@Test
-void 異常系_メソッド名_○○の場合_○○が発生すること() {
-~~~~~~~~~~~~~~
-}
+        @Test
+        void 異常系_○○の場合_○○が発生すること() {
+        ~~~~~~~~~~~~~~
+        }
+    }
+
+    @Nested
+    @DisplayName("postHogeメソッド")
+    class PostHogeTest {
+        @Test
+        void 正常系_○○の場合_○○が発生すること() {
+        ~~~~~~~~~~~~~~
+        }
+
+        @Test
+        void 異常系_○○の場合_○○が発生すること() {
+        ~~~~~~~~~~~~~~
+        }
+    }
 }
 ```
